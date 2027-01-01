@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert')
 const els={},el=id=>els[id]??={children:[],classList:{add(){},remove(){}},lastChild:{},blur(){},setAttribute(){},addEventListener(){},replaceChildren(){},insertAdjacentHTML(){},append(){},showModal(){}}
 const document={body:el('body'),documentElement:{},getElementById:el,querySelector:el,createElement:el,createTreeWalker:()=>({nextNode:()=>false})}
-const code=fs.readFileSync(__dirname+'/xO-v0.10.0.html','utf8').split('<script>')[1].split('</script>')[0]
+const code=fs.readFileSync(__dirname+'/xO-v0.10.1.html','utf8').split('<script>')[1].split('</script>')[0]
 vm.runInNewContext(code+`
 for(let i=0;i<7;i++){
  runQuery(samples[i][1])
@@ -40,19 +40,22 @@ for(const [q,total,expected] of [
  runQuery(q);assert.equal(cur.length,total,q)
  assert($('answer').innerHTML.includes(expected),q)
 }
-const correction=suggestionDraft(D.find(x=>x.n==='Milvus'),'Milvus','a&title=bad','https://example.org/')
-const target=new URL(correction.href)
-assert.equal(target.origin,'https://github.com')
-assert.equal(target.searchParams.get('template'),'correct-entry.yml')
-assert.equal(target.searchParams.get('title'),'[Correction] Milvus')
-assert.equal(target.searchParams.get('fields'),'a&title=bad')
-assert.equal(target.searchParams.get('item'),'https://github.com/milvus-io/milvus')
-assert(!publicLink('javascript:alert(1)')&&!publicLink('https://username:secret@example.org'))
-assert(publicLink('https://example.org/'))
-const draft=suggestionDraft(null,'A+B','来源','https://example.org')
-assert.equal(new URL(draft.href).searchParams.get('name'),'A+B')
-assert.equal(new URL(draft.href).searchParams.get('template'),'new-entry.yml')
-assert(draft.text.includes('来源'))
+const orig=D.find(x=>x.n==='Apache Kylin'), values=catalogValues(orig)
+const update={...values,desc:'a&title=bad',domain:''}
+const changes=changeList(values,update,new Set())
+assert.equal(changes.length,1)
+assert.equal(changeList(values,update,new Set(['domain'])).length,2)
+const request=requestDraft(orig,update,changes,'https://example.org/')
+const url=new URL(request.href)
+assert.equal(url.searchParams.get('template'),'correct-entry.yml')
+assert.equal(url.searchParams.get('title'),'[Correction] Apache Kylin')
+assert(url.searchParams.get('fields').includes('a&title=bad'))
+const fresh={...catalogValues(null),name:'A+B',kind:'项目',url:'https://example.org',origin:'说明'}
+const add=requestDraft(null,fresh,changeList(catalogValues(null),fresh,new Set()),fresh.url)
+assert.equal(new URL(add.href).searchParams.get('name'),'A+B')
+assert.equal(new URL(add.href).searchParams.get('template'),'new-entry.yml')
+assert(!publicLink('javascript:alert(1)')&&!publicLink('https://a:b@example.org'))
+assert(D.every(x=>changeList(catalogValues(x),catalogValues(x),new Set()).length===0))
 language('en')
 for(const t of domainsEN){runQuery(t);assert(!$('answer').innerHTML.includes('No matches'),t)}
 language('zh-TW')

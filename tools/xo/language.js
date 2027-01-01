@@ -8,7 +8,7 @@ function traditional(){
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
  while(walker.nextNode()){
   const t=walker.currentNode
-  if(t.parentElement.closest('script,style,#langs'))continue
+  if(t.parentElement.closest('script,style,#langs,textarea'))continue
   const value=convert(t.data,chars)
   if(value!==t.data)t.data=value
  }
@@ -23,7 +23,7 @@ function sampleRun(i){runQuery(samples[i][lang==='en'?3:1]);window.scrollTo(0,0)
 function language(v){
  const en=v==='en',tw=v==='zh-TW'
  lang=v;initExamples();
- $('addEntry').textContent=editText('推荐新条目','推薦新條目','Suggest an entry')
+ $('addEntry').textContent=joinLabel()
  document.documentElement.lang=v
  try{localStorage.setItem('xoLanguage',v)}catch{}
  for(const b of $('langs').children)b.setAttribute('aria-pressed',String(b.lang===v))
@@ -32,7 +32,7 @@ function language(v){
  field.placeholder=en?'Ask a question or find a project…':tw?'輸入問題、專案或社群名稱…':'输入问题、项目名或社区名…'
  field.setAttribute('aria-label',field.placeholder)
  $('runQuery').textContent=en?'Search':tw?'查詢':'查询'
- document.querySelector('.foot small').innerHTML=en?'Review snapshot · 1 Jan 2027 · v0.10.0':'<button onclick="about()">数据说明</button>　·　v0.10.0　·　评审快照 · 2027 年 1 月 1 日'
+ document.querySelector('.foot small').innerHTML=en?'Review snapshot · 1 Jan 2027 · v0.10.1':'<button onclick="about()">数据说明</button>　·　v0.10.1　·　评审快照 · 2027 年 1 月 1 日'
  if(previous&&field.value===previous)runQuery(previous)
  traditional()
 }

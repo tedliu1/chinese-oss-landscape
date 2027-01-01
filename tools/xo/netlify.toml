@@ -1,5 +1,5 @@
 [build]
-  command = "python3 build.py && python3 verify.py && mkdir -p public && cp xO-v0.10.0.html public/index.html && cp xO-v0.10.0.html public/xo.html"
+  command = "python3 build.py && python3 verify.py && mkdir -p public && cp xO-v0.10.1.html public/index.html && cp xO-v0.10.1.html public/xo.html"
   publish = "public"
   functions = "netlify/functions"
 [functions]
