@@ -8919,6 +8919,102 @@
      "https://www.36kr.com/p/1915902491951747"
     ]
    ]
+  },
+  "e0405": {
+   "n": "SequoiaDB",
+   "kind": "项目",
+   "pool": "directory",
+   "id": "e0405",
+   "primary": "数据技术",
+   "gh": "r8073369bfc7c",
+   "desc": "面向金融场景的分布式数据库。",
+   "origin": "巨杉的公告介绍了自 2011 年开始的国产分布式数据库研发。",
+   "alias": "巨杉数据库,巨杉",
+   "tags": [
+    "商业化案例"
+   ],
+   "links": [
+    [
+     "项目仓库",
+     "https://github.com/SequoiaDB/SequoiaDB"
+    ],
+    [
+     "背景资料",
+     "https://news.sequoiadb.com/cn/detail-id-133"
+    ]
+   ]
+  },
+  "e0406": {
+   "n": "Tapdata",
+   "kind": "项目",
+   "pool": "directory",
+   "id": "e0406",
+   "primary": "数据技术",
+   "gh": "r4811804b4e2f",
+   "desc": "实时数据同步与集成平台。",
+   "origin": "深圳钛铂数据的团队发布 Tapdata，具体组件的开放条件见仓库。",
+   "alias": "钛铂数据,深圳钛铂",
+   "tags": [
+    "商业化案例"
+   ],
+   "links": [
+    [
+     "项目仓库",
+     "https://github.com/tapdata/tapdata"
+    ],
+    [
+     "背景资料",
+     "https://tapdata.net/financing-news.html"
+    ]
+   ]
+  },
+  "e0407": {
+   "n": "Vanus",
+   "kind": "项目",
+   "pool": "directory",
+   "id": "e0407",
+   "primary": "数据技术",
+   "gh": "r7f787e18f00f",
+   "desc": "事件流处理和数据管道。",
+   "origin": "36氪记录了北京灵奥科技的 Vanus 产品。",
+   "alias": "灵奥科技,北京灵奥",
+   "tags": [
+    "商业化案例"
+   ],
+   "links": [
+    [
+     "项目仓库",
+     "https://github.com/vanus-labs/vanus"
+    ],
+    [
+     "背景资料",
+     "https://pitchhub.36kr.com/project/2367452345209736"
+    ]
+   ]
+  },
+  "e0408": {
+   "n": "Xorbits",
+   "kind": "项目",
+   "pool": "directory",
+   "id": "e0408",
+   "primary": "数据技术",
+   "gh": "rd5fbd3a2d6e1",
+   "desc": "分布式计算与数据分析框架。",
+   "origin": "36氪将 Xorbits 与杭州未来速度的研发团队关联。",
+   "alias": "未来速度,杭州未来速度",
+   "tags": [
+    "商业化案例"
+   ],
+   "links": [
+    [
+     "项目仓库",
+     "https://github.com/xorbitsai/xorbits"
+    ],
+    [
+     "背景资料",
+     "https://pitchhub.36kr.com/project/2144543131943429"
+    ]
+   ]
   }
  },
  "parties": {
@@ -9014,7 +9110,11 @@
   "pd762dc18b675": "睿赛德科技",
   "pdfe8e5633a58": "北京镜舟科技",
   "p7a21e4b04e8e": "萝博派对 RoboParty",
-  "p7fc58d21ccef": "北京数变科技"
+  "p7fc58d21ccef": "北京数变科技",
+  "p28d14bc4d2e1": "巨杉数据库",
+  "p639a62943600": "深圳钛铂数据有限公司",
+  "p2c371908d75e": "北京灵奥科技有限责任公司",
+  "p364f31a7a1fa": "杭州未来速度科技有限公司"
  },
  "resourceTypes": [
   "硬件设计",
@@ -10238,6 +10338,22 @@
   "r94a9007fafb5": {
    "type": "软件代码",
    "url": "https://github.com/vesoft-inc/nebula"
+  },
+  "r8073369bfc7c": {
+   "type": "软件代码",
+   "url": "https://github.com/SequoiaDB/SequoiaDB"
+  },
+  "r4811804b4e2f": {
+   "type": "软件代码",
+   "url": "https://github.com/tapdata/tapdata"
+  },
+  "r7f787e18f00f": {
+   "type": "软件代码",
+   "url": "https://github.com/vanus-labs/vanus"
+  },
+  "rd5fbd3a2d6e1": {
+   "type": "软件代码",
+   "url": "https://github.com/xorbitsai/xorbits"
   }
  },
  "assignments": {
@@ -11063,6 +11179,18 @@
   ],
   "e0404": [
    "r94a9007fafb5"
+  ],
+  "e0405": [
+   "r8073369bfc7c"
+  ],
+  "e0406": [
+   "r4811804b4e2f"
+  ],
+  "e0407": [
+   "r7f787e18f00f"
+  ],
+  "e0408": [
+   "rd5fbd3a2d6e1"
   ]
  },
  "domains": {
@@ -11157,7 +11285,11 @@
    "e0178",
    "e0079",
    "e9006",
-   "e0404"
+   "e0404",
+   "e0405",
+   "e0406",
+   "e0407",
+   "e0408"
   ],
   "云计算与基础设施": [
    "e0006",
@@ -15300,6 +15432,162 @@
    ],
    "checked": "2027-01-02",
    "reportedMonth": "2020-12"
+  },
+  {
+   "entity": "e0405",
+   "role": "商业化",
+   "party": "p28d14bc4d2e1",
+   "source": "sf28e548e18d4",
+   "path": "商业服务",
+   "note": "为金融机构提供分布式数据库产品。",
+   "models": [
+    "数据库产品"
+   ],
+   "more": [
+    "s8073369bfc7c"
+   ],
+   "checked": "2027-01-02",
+   "founded": "2011"
+  },
+  {
+   "entity": "e0406",
+   "role": "商业化",
+   "party": "p639a62943600",
+   "source": "s12e058d5c77f",
+   "path": "商业服务",
+   "note": "2019 年 9 月成立。Pre-A 和 Pre-A+ 两轮合并披露，五源资本领投前一轮，XVC 与德联资本联合领投后一轮。",
+   "models": [
+    "数据服务"
+   ],
+   "more": [
+    "s4811804b4e2f"
+   ],
+   "checked": "2027-01-02",
+   "founded": "2019-09"
+  },
+  {
+   "entity": "e0407",
+   "role": "商业化",
+   "party": "p2c371908d75e",
+   "source": "s93c973983dd5",
+   "path": "商业服务",
+   "note": "公司提供 Vanus Connect 和 Vanus AI。",
+   "models": [
+    "企业服务"
+   ],
+   "more": [
+    "s7f787e18f00f"
+   ],
+   "checked": "2027-01-02",
+   "founded": "2021"
+  },
+  {
+   "entity": "e0408",
+   "role": "商业化",
+   "party": "p364f31a7a1fa",
+   "source": "sf4c303df7b36",
+   "path": "商业服务",
+   "note": "提供云原生数据科学服务。",
+   "models": [
+    "数据服务"
+   ],
+   "more": [
+    "sd5fbd3a2d6e1"
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "entity": "e0405",
+   "role": "融资公告",
+   "party": "p28d14bc4d2e1",
+   "source": "sf28e548e18d4",
+   "round": "D 轮",
+   "date": "2020-10-12",
+   "amount": null,
+   "currency": "CNY",
+   "qualifier": "数亿",
+   "leadInvestors": [
+    "中金资本"
+   ],
+   "otherInvestors": [
+    "元禾重元",
+    "越秀产业基金"
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "entity": "e0406",
+   "role": "融资公告",
+   "party": "p639a62943600",
+   "source": "s12e058d5c77f",
+   "round": "Pre-A 轮及 Pre-A+ 轮合计",
+   "date": "2021-07-16",
+   "amount": null,
+   "currency": "USD",
+   "qualifier": "数千万",
+   "leadInvestors": [
+    "五源资本",
+    "XVC",
+    "德联资本"
+   ],
+   "otherInvestors": [],
+   "checked": "2027-01-02",
+   "stages": [
+    "Pre-A 轮",
+    "Pre-A+ 轮"
+   ]
+  },
+  {
+   "entity": "e0407",
+   "role": "融资公告",
+   "party": "p2c371908d75e",
+   "source": "s93c973983dd5",
+   "round": "种子轮",
+   "date": "",
+   "amount": null,
+   "currency": "USD",
+   "qualifier": "数百万",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "靖亚资本",
+    "Plug and Play"
+   ],
+   "checked": "2027-01-02",
+   "reportedMonth": "2023-07"
+  },
+  {
+   "entity": "e0407",
+   "role": "融资公告",
+   "party": "p2c371908d75e",
+   "source": "s93c973983dd5",
+   "round": "天使轮",
+   "date": "",
+   "amount": null,
+   "currency": null,
+   "qualifier": "未披露",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "百度"
+   ],
+   "checked": "2027-01-02",
+   "reportedMonth": "2026-01"
+  },
+  {
+   "entity": "e0408",
+   "role": "融资公告",
+   "party": "p364f31a7a1fa",
+   "source": "sf4c303df7b36",
+   "round": "天使轮",
+   "date": "",
+   "amount": null,
+   "currency": "USD",
+   "qualifier": "数百万",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "耀途资本"
+   ],
+   "checked": "2027-01-02",
+   "reportedMonth": "2023-02"
   }
  ],
  "observations": [
@@ -24158,6 +24446,18 @@
    "date": "2018-10-12",
    "event": "Juicedata · 天使轮融资披露",
    "source": "sac9a7bcf0e90"
+  },
+  {
+   "entity": "e0405",
+   "date": "2020-10-12",
+   "event": "巨杉数据库 · D 轮融资披露",
+   "source": "sf28e548e18d4"
+  },
+  {
+   "entity": "e0406",
+   "date": "2021-07-16",
+   "event": "深圳钛铂数据有限公司 · Pre-A 轮及 Pre-A+ 轮合计融资披露",
+   "source": "s12e058d5c77f"
   }
  ],
  "reports": {
@@ -24974,7 +25274,15 @@
   "sac9a7bcf0e90": "https://cn.technode.com/post/2018-10-12/juicedata/",
   "scbaf480a451d": "https://pitchhub.36kr.com/project/1713088949741824",
   "sc87e6eb53b0a": "https://pitchhub.36kr.com/project/1713102813423879",
-  "s97a8528c0b7e": "https://www.infoq.cn/article/GjqRuZMOdoDPXDlYiC4r"
+  "s97a8528c0b7e": "https://www.infoq.cn/article/GjqRuZMOdoDPXDlYiC4r",
+  "sf28e548e18d4": "https://news.sequoiadb.com/cn/detail-id-133",
+  "s8073369bfc7c": "https://github.com/SequoiaDB/SequoiaDB",
+  "s12e058d5c77f": "https://tapdata.net/financing-news.html",
+  "s4811804b4e2f": "https://github.com/tapdata/tapdata",
+  "s93c973983dd5": "https://pitchhub.36kr.com/project/2367452345209736",
+  "s7f787e18f00f": "https://github.com/vanus-labs/vanus",
+  "sf4c303df7b36": "https://pitchhub.36kr.com/project/2144543131943429",
+  "sd5fbd3a2d6e1": "https://github.com/xorbitsai/xorbits"
  },
  "taxonomy": [
   "基础软件",
