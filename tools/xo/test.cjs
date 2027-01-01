@@ -1,7 +1,10 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert')
 const els={},el=id=>els[id]??={children:[],classList:{add(){},remove(){}},lastChild:{},blur(){},setAttribute(){},addEventListener(){},replaceChildren(){},insertAdjacentHTML(){},append(){},showModal(){}}
 const document={body:el('body'),documentElement:{},getElementById:el,querySelector:el,createElement:el,createTreeWalker:()=>({nextNode:()=>false})}
-const code=fs.readFileSync(__dirname+'/xO-v0.10.1.html','utf8').split('<script>')[1].split('</script>')[0]
+const html=fs.readFileSync(__dirname+'/xO-v0.10.1.html','utf8')
+assert.equal(html.split('id="addEntry"').length,2)
+assert(html.indexOf('</main>')<html.indexOf('<footer')&&html.split('<footer')[1].split('</footer>')[0].includes('id="addEntry"'))
+const code=html.split('<script>')[1].split('</script>')[0]
 vm.runInNewContext(code+`
 for(let i=0;i<7;i++){
  runQuery(samples[i][1])
@@ -57,8 +60,12 @@ assert.equal(new URL(add.href).searchParams.get('template'),'new-entry.yml')
 assert(!publicLink('javascript:alert(1)')&&!publicLink('https://a:b@example.org'))
 assert(D.every(x=>changeList(catalogValues(x),catalogValues(x),new Set()).length===0))
 language('en')
+assert.equal($('addEntry').textContent,'Contribute')
+assert($('joinHint').textContent.includes('new entry'))
 for(const t of domainsEN){runQuery(t);assert(!$('answer').innerHTML.includes('No matches'),t)}
 language('zh-TW')
+assert.equal($('addEntry').textContent,'參與共建')
+assert($('joinHint').textContent.includes('推薦'))
 runQuery('有哪些人工智慧專案？')
 assert(cur.length>0&&cur.every(x=>x.kind==='项目'&&fields(x).includes('人工智能')))
 `,{console,document,assert,URL,URLSearchParams,location:{protocol:'file:'},NodeFilter:{},MutationObserver:class{observe(){}}},{displayErrors:false})

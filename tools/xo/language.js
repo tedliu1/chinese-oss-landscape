@@ -24,6 +24,7 @@ function language(v){
  const en=v==='en',tw=v==='zh-TW'
  lang=v;initExamples();
  $('addEntry').textContent=joinLabel()
+ $('joinHint').textContent=editText('欢迎推荐新条目，或建议修改、删除已有条目中的内容。','歡迎推薦新條目，或建議修改、刪除已有條目中的內容。','Suggest a new entry or propose changes or removals within an existing entry.')
  document.documentElement.lang=v
  try{localStorage.setItem('xoLanguage',v)}catch{}
  for(const b of $('langs').children)b.setAttribute('aria-pressed',String(b.lang===v))
