@@ -14,6 +14,12 @@ globalThis.fetch=async(url,{body})=>{
  return Response.json({answer:'mock'})
 }
 assert.equal((await (await ask(req('ABACUS 是什么'))).json()).answer,'mock')
+globalThis.fetch=async()=>Response.json({answer:'<think> <!--dify-deepseek-reasoning-->test\n</think>\n 236'})
+assert.deepEqual(await (await ask(req('项目'))).json(),{answer:'236'})
+for(const answer of ['<think>incomplete','orphan</think>','<think>only</think>','<!--dify-deepseek-reasoning-->']){
+ globalThis.fetch=async()=>Response.json({answer})
+ assert.equal((await ask(req('test'))).status,502)
+}
 globalThis.fetch=async()=>Response.json({answer:''})
 assert.equal((await ask(req('TiDB'))).status,502)
 delete process.env.DIFY_API_KEY

@@ -91,6 +91,36 @@ function cancelAnswer(){
  pendingAnswer=null
  $('inference').replaceChildren()
 }
+// Render only HTTPS destinations already present in the reviewed data.
+let reviewedLinks
+function appendAnswer(host,text){
+ if(!reviewedLinks){
+  reviewedLinks=new Set()
+  JSON.stringify(db,(_,v)=>{
+   if(typeof v==='string'&&v.startsWith('https://')){
+    try{const u=new URL(v);if(!u.username&&!u.password)reviewedLinks.add(u.href)}catch{}
+   }
+   return v
+  })
+ }
+ const links=/\[([^\]\n]{1,250})\]\((https:\/\/[^\s<>"]+?)\)(?=\s|$|[，。；、）.,;])|https:\/\/[^\s<>"，。；、（）\]]+/g
+ let pos=0
+ for(const m of text.matchAll(links)){
+  const raw=m[2]||m[0].replace(/[.,;)]*$/,'')
+  let url
+  try{url=new URL(raw)}catch{continue}
+  if(!reviewedLinks.has(url.href))continue
+  const a=document.createElement('a')
+  a.href=url.href
+  a.textContent=m[1]||raw
+  a.target='_blank'
+  a.rel='noopener noreferrer'
+  a.title=url.hostname
+  host.append(text.slice(pos,m.index),a)
+  pos=m.index+(m[2]?m[0].length:raw.length)
+ }
+ host.append(text.slice(pos))
+}
 async function answerOnline(question){
  if(!question||location.protocol!=='https:'&&location.hostname!=='localhost')return
  const host=$('inference'),en=lang==='en',controller=new AbortController()
@@ -108,7 +138,8 @@ async function answerOnline(question){
   if(!data.answer)throw Error()
   const p=document.createElement('p')
   p.style.fontSize='15px'
-  p.textContent='小 O · '+data.answer
+  p.append('小 O · ')
+  appendAnswer(p,data.answer)
   host.replaceChildren(p)
  }catch{
   if(pendingAnswer===controller)host.textContent=en?'Online answer unavailable. Showing local results.':'在线回答暂不可用，已保留本地查询结果。'

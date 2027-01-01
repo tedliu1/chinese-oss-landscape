@@ -1,6 +1,13 @@
 // Deploy from tools/xo with Netlify. No credentials in the static bundle.
 import {randomUUID} from 'node:crypto'
 export const config={path:'/api/xo',rateLimit:{windowLimit:6,windowSize:60,aggregateBy:['ip','domain']}}
+// Dify may return tagged reasoning before the answer. Reject incomplete streams.
+function finalAnswer(value){
+ if(typeof value!=='string')return ''
+ const text=value.replace(/<think\b[^>]*>[\s\S]*?<\/think\s*>/gi,'').trim()
+ if(/<\/?think\b|dify-deepseek-reasoning/i.test(text))return ''
+ return text
+}
 export default async function ask(req) {
  const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}})
  const env=process.env
@@ -34,7 +41,7 @@ export default async function ask(req) {
   const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(dify?env.DIFY_API_KEY:env.OPENAI_API_KEY)},body:JSON.stringify(body),signal:AbortSignal.timeout(25000)})
   if(!r.ok)return json({},502)
   const result=await r.json()
-  const answer=dify?result.answer:result.choices?.[0]?.message?.content
+  const answer=finalAnswer(dify?result.answer:result.choices?.[0]?.message?.content)
   return typeof answer==='string'&&answer.trim()?json({answer}):json({},502)
  }catch{return json({},502)}
 }

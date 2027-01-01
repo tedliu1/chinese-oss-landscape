@@ -1,11 +1,15 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert')
 const els={},el=id=>els[id]??={children:[],classList:{add(){},remove(){}},lastChild:{},blur(){},setAttribute(){},addEventListener(){},replaceChildren(){},insertAdjacentHTML(){},append(){},showModal(){}}
-const document={body:el('body'),documentElement:{},getElementById:el,querySelector:el,createElement:el,createTreeWalker:()=>({nextNode:()=>false})}
+const document={body:el('body'),documentElement:{},getElementById:el,querySelector:el,createElement:tag=>({...el(tag)}),createTreeWalker:()=>({nextNode:()=>false})}
 const html=fs.readFileSync(__dirname+'/xO-v0.10.2.html','utf8')
 assert.equal(html.split('id="addEntry"').length,2)
 assert(html.indexOf('</main>')<html.indexOf('<footer')&&html.split('<footer')[1].split('</footer>')[0].includes('id="addEntry"'))
 const code=html.split('<script>')[1].split('</script>')[0]
 vm.runInNewContext(code+`
+const output=[]
+appendAnswer({append:(...parts)=>output.push(...parts)},'[公告](https://tapdata.net/financing-news.html) https://news.sequoiadb.com/cn/detail-id-133。 [假链接](https://example.org/) <b>文字</b>')
+assert.deepEqual(output.filter(x=>x.href).map(x=>x.href),['https://tapdata.net/financing-news.html','https://news.sequoiadb.com/cn/detail-id-133'])
+assert(output.at(-1).includes('<b>文字</b>'))
 for(let i=0;i<7;i++){
  runQuery(samples[i][1])
  assert($('answer').innerHTML)
