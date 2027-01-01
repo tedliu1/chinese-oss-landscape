@@ -8,7 +8,7 @@ function traditional(){
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT)
  while(walker.nextNode()){
   const t=walker.currentNode
-  if(t.parentElement.closest('script,style,#langs'))continue
+  if(t.parentElement.closest('script,style,#langs,textarea'))continue
   const value=convert(t.data,chars)
   if(value!==t.data)t.data=value
  }
@@ -22,7 +22,10 @@ function initExamples(){
 function sampleRun(i){runQuery(samples[i][lang==='en'?3:1]);window.scrollTo(0,0)}
 function language(v){
  const en=v==='en',tw=v==='zh-TW'
- lang=v;initExamples();document.documentElement.lang=v
+ lang=v;initExamples();
+ $('addEntry').textContent=joinLabel()
+ $('joinHint').textContent=editText('欢迎推荐新条目，或建议修改、删除已有条目中的内容。','歡迎推薦新條目，或建議修改、刪除已有條目中的內容。','Suggest a new entry or propose changes or removals within an existing entry.')
+ document.documentElement.lang=v
  try{localStorage.setItem('xoLanguage',v)}catch{}
  for(const b of $('langs').children)b.setAttribute('aria-pressed',String(b.lang===v))
  document.title=document.querySelector('.brand b').textContent=en?'China Open Source Map':tw?'中國開源地圖':'中国开源地图'
@@ -30,7 +33,7 @@ function language(v){
  field.placeholder=en?'Ask a question or find a project…':tw?'輸入問題、專案或社群名稱…':'输入问题、项目名或社区名…'
  field.setAttribute('aria-label',field.placeholder)
  $('runQuery').textContent=en?'Search':tw?'查詢':'查询'
- document.querySelector('.foot small').innerHTML=en?'Review snapshot · 2 Jan 2027 · v0.9.9':'<button onclick="about()">数据说明</button>　·　v0.9.9　·　评审快照 · 2027 年 1 月 2 日'
+ document.querySelector('.foot small').innerHTML=en?'Review snapshot · 2 Jan 2027 · v0.10.2':'<button onclick="about()">数据说明</button>　·　v0.10.2　·　评审快照 · 2027 年 1 月 2 日'
  if(previous&&field.value===previous)runQuery(previous)
  traditional()
 }

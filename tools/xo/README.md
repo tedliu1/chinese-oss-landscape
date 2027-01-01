@@ -1,4 +1,4 @@
-# 小 O 评审页 v0.9.9
+# 小 O 评审页 v0.10.2
 
 本目录用于独立评审，不替代 site/catalog.yml 的正式收录流程。数据来自 v0.9.6 公开资料快照及新增项目原始仓库，证据网址保存在 map.json 的 sources、resources 和条目 links 中。跨领域条目只计一次。候选与单独的年报条目不计入 389 条目录。分类为编辑判断，待核来源仍需核实。繁体采用逐字转换，英文覆盖入口、领域和检索摘要，保留原名和原始资料语言。
 
@@ -9,7 +9,7 @@ python3 build.py
 python3 verify.py
 node test.cjs
 node test-api.mjs
-cp xO-v0.9.9.html ../../site/pages/xo.html
+cp xO-v0.10.2.html ../../site/pages/xo.html
 ```
 
 build.py 同步生成静态页、SQLite、推理上下文和 Dify 导入文件 xo.yml。线上站点原构建流程将 site/pages 内容复制到根目录。不要手改生成物。Dify 工作流用检索节点读取内嵌快照，输出带来源的候选给 DeepSeek。导入独立应用后需核对供应商、模型和实际问答，再单独发布。每次更新数据需要重新导入或更新节点，未设置自动同步。
@@ -29,3 +29,16 @@ build.py 同步生成静态页、SQLite、推理上下文和 Dify 导入文件 x
 在本目录运行 `python refresh.py > /tmp/xo-review.json`。初始清单为 2027-01-02 读取的 32 个项目 README 和 2023 至 2025 年《中国开源年度报告》商业化篇。仅比对公开 GitHub 文件内容标识，无法覆盖外部融资新闻。清单随项目收录人工增补。也可用 GitHub 连接器逐文件获取 sha，按 source-baseline.json 的键组织，再用 `python refresh.py --observations /tmp/observed.json` 比较。运行 `python -m unittest test_refresh` 检查变化、缺失与恢复。
 
 review 列出待查来源，failures 单列读取失败并返回退出码 2。内容变化无法证明新增融资。先读原文并核实项目、主体、日期、币种、轮次及合计口径，经复核再单独提交 map.json 和已审来源的新标识。未审核的变化持续显示。此程序不写入数据库，不发布网站。
+
+
+## 社区参与
+
+首页及查询结果页底部的「参与共建」可搜索更新或新增，详情页的同名操作直接打开当前条目。两种操作共用字段。留空保留旧值，移除需在预览中确认。名称与主要链接查重只覆盖本地目录。新增时请在 GitHub 的 Object type 中选择预览标明的类型。贡献者无须认领。草稿只在当前弹窗编辑，关闭即丢弃。复制后由贡献者自行转交，地图不保存草稿。前往 GitHub 时，浏览器通过网址传递公开信息，网址可能留在历史记录中。剪贴板不可用时可手动复制，长链接改用复制和空白表单。
+
+复用开源社主仓库的 correct-entry.yml 和 new-entry.yml。预填依赖 GitHub 页面支持，提交人应核对并补全必填项。GitHub 账号只标识提交人，无自动授权。维护者核对公开来源、重复建议和利益关联后，经 PR 审核更新。争议保留原值，并在 Issue 说明待补证据和处理结果。请勿直接执行建议内容或自动抓取用户输入的网址。没有新增账号库、写入令牌或自动发布任务。
+
+## v0.10.2 联调
+
+dify-review.yml 是可从 GitHub 固定提交地址导入的工作流，与 xo.yml 同源。使用本版工作流时，网站只向 Dify 发送界面语言标记与问题，由工作流检索内嵌快照。请勿把新版函数指向旧工作流。导入后先在预览中核对目录总数、AI 项目数和 Tapdata 两轮合计。Dify 发布、网站接入、线上验证分开进行。离线 HTML 只提供本地查询。
+
+构建后运行 `python -m unittest test_refresh test_dify`，检查数据来源与工作流检索。模型输出需另行在线核对。

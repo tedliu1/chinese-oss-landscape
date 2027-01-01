@@ -6,6 +6,9 @@ def main(query: str):
         return re.sub(r'[^a-z0-9一-龥]', '', x.lower())
     def grams(x):
         return set(x[i:i+2] for i in range(len(x)-1))
+    query = re.sub(r'^\[(?:zh-CN|zh-TW|en)\]\s*', '', query)
+    query = re.sub(r'(?i)(?<![a-z])ai(?![a-z])', '人工智能', query)
+    query = query.replace('融資','融资').replace('專案','项目').replace('項目','项目').replace('資料庫','数据库')
     q = clean(query.replace('開源','开源').replace('機器人','机器人').replace('軟體','软件').replace('人工智慧','人工智能'))
     terms = grams(q)
     def score(row):

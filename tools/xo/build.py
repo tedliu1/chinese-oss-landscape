@@ -115,7 +115,7 @@ print([(k,db.execute('select count(*) from '+k).fetchone()[0]) for k in ('entity
 import base64,zlib
 entries=web['entries']
 def fact(x):
- names=[x['n'],x.get('alias',''),x['n'].removeprefix('Apache ')]
+ names=[x['n'],*x.get('alias','').split(','),x['n'].removeprefix('Apache ')]
  data=[x['n'],x['kind'],*x['domains'],x.get('desc',''),x.get('by',''),x.get('f',''),x.get('phase',''),x.get('dontext',''),*x.get('biz',[])[:3]]
  if x.get('annual'):data.append('2025 OpenRank '+str(x['annual']))
  if x.get('openrank'):data.append('2026-06至11月 OpenRank '+str(x['openrank']))
@@ -132,9 +132,11 @@ for metric in ('openrank','activity'):
  stats+=f" 2026年11月 {metric} 有值仓库 {len(measured)} 个，前3 名 "+'、'.join(f"{x['n']} {x[metric][-1]}" for x in measured[:3])
 stats+='。健康度默认展示 OpenRank，按用户指明的指标回答。'
 stats+=commerce.summary(entries)
+stats+=' 各领域项目数（只计项目）'+dump({k:sum(x['kind']=='项目' and k in x['domains'] for x in entries) for k in g['taxonomy']})
 retrieval=list(map(fact,entries))+commerce.evidence(entries)
 packed=base64.b64encode(zlib.compress(dump([stats,retrieval]).encode(),9)).decode()
 flow=json.loads((root/'chatflow.json').read_text(encoding='utf8'))
 flow['workflow']['graph']['nodes'][1]['data']['code']=(root/'retrieve.py').read_text(encoding='utf8').replace('__DATA__',packed)
-(root/'xo.yml').write_text(dump(flow),encoding='utf8')
+for dest in ['xo.yml','dify-review.yml']:
+ (root/dest).write_text(dump(flow),encoding='utf8')
 (root/'context.mjs').write_text('export const stats='+dump(stats)+',rows='+dump(retrieval)+'\n',encoding='utf8')

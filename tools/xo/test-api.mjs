@@ -10,8 +10,17 @@ assert.equal((await ask(req('TiDB','https://example.net'))).status,403)
 assert.equal((await ask(req('a'.repeat(181)))).status,400)
 globalThis.fetch=async(url,{body})=>{
  assert.equal(url,'https://api.dify.ai/v1/chat-messages')
- assert.match(JSON.parse(body).query,/ABACUS.*第一性原理/)
+ assert.equal(JSON.parse(body).query,'[zh-CN] ABACUS 是什么')
  return Response.json({answer:'mock'})
 }
 assert.equal((await (await ask(req('ABACUS 是什么'))).json()).answer,'mock')
+globalThis.fetch=async()=>Response.json({answer:''})
+assert.equal((await ask(req('TiDB'))).status,502)
+delete process.env.DIFY_API_KEY
+Object.assign(process.env,{XO_MODEL:'test',OPENAI_API_KEY:'test',OPENAI_BASE_URL:'https://example.org/v1'})
+globalThis.fetch=async(url,{body})=>{
+ assert.match(JSON.parse(body).messages[0].content,/ABACUS.*第一性原理/)
+ return Response.json({choices:[{message:{content:'ok'}}]})
+}
+assert.equal((await ask(req('ABACUS 是什么'))).status,200)
 console.log('mock API checks passed')
