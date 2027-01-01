@@ -104,7 +104,7 @@ function commerceQuery(q,s,show){
  if(finance){
   const stage=q.match(/Pre[- ]?A\s*轮|[ABCD]\s*轮|天使轮|种子轮/i)?.[0]
   const investor=pool.flatMap(x=>x.fund).flatMap(f=>f[6]).find(n=>s.includes(norm(n)))
-  const hits=pool.flatMap(x=>x.fund.filter(f=>(!stage||norm(f[1])===norm(stage))&&(!investor||f[6].includes(investor)&&(!/领投/.test(q)||f[7].includes(investor)))).map(f=>({x,f})))
+  const hits=pool.flatMap(x=>x.fund.filter(f=>(!stage||norm(f[1].replace(/追加$/, ''))===norm(stage))&&(!investor||f[6].includes(investor)&&(!/领投/.test(q)||f[7].includes(investor)))).map(f=>({x,f})))
   const selected=unique(hits.map(v=>v.x))
   const info=hits.map(({x,f})=>esc(x.n)+' · '+fundingLine(f)).join('<br>')
   show(selected,'本版有 '+selected.length+' 个项目的关联企业涉及 '+hits.length+' 条融资记录。',info||'未找到对应披露，不能据此判断是否融资。',2,'money')

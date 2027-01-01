@@ -14507,6 +14507,58 @@
    "source": "sda5f9be657fc",
    "checked": "2027-01-01",
    "note": "ArtNova 报表平台采用 StarRocks"
+  },
+  {
+   "entity": "e0162",
+   "role": "融资公告",
+   "party": "p26c3378199f3",
+   "source": "sa574d75966dc",
+   "round": "A 轮",
+   "date": "2026-08-06",
+   "currency": "USD",
+   "amount": 10000000,
+   "qualifier": "超",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "汉得信息参与投资的基金",
+    "亚康股份",
+    "Artesian Venture Partners"
+   ],
+   "checked": "2027-01-01"
+  },
+  {
+   "entity": "e0162",
+   "role": "融资公告",
+   "party": "p26c3378199f3",
+   "source": "s1a8ff1d7ea42",
+   "round": "Pre-A 轮",
+   "date": "2024-05-16",
+   "currency": "USD",
+   "amount": null,
+   "qualifier": "千万",
+   "leadInvestors": [
+    "世纪互联"
+   ],
+   "otherInvestors": [
+    "Honour Base"
+   ],
+   "checked": "2027-01-01"
+  },
+  {
+   "entity": "e0017",
+   "role": "融资公告",
+   "party": "p4eb59a762e0b",
+   "source": "s4d271ee17713",
+   "round": "B 轮追加",
+   "date": "2022-08-24",
+   "currency": "USD",
+   "amount": 60000000,
+   "qualifier": "",
+   "leadInvestors": [
+    "Prosperity7 Ventures"
+   ],
+   "otherInvestors": [],
+   "checked": "2027-01-01"
   }
  ],
  "observations": [
@@ -23281,6 +23333,24 @@
    "date": "2022-06-29",
    "event": "天谋科技 Timecho · 天使轮融资公告",
    "source": "s53043835e645"
+  },
+  {
+   "entity": "e0162",
+   "date": "2026-08-06",
+   "event": "矩阵起源 · A 轮融资公告",
+   "source": "sa574d75966dc"
+  },
+  {
+   "entity": "e0162",
+   "date": "2024-05-16",
+   "event": "矩阵起源 · Pre-A 轮融资公告",
+   "source": "s1a8ff1d7ea42"
+  },
+  {
+   "entity": "e0017",
+   "date": "2022-08-24",
+   "event": "Zilliz · B 轮追加融资公告",
+   "source": "s4d271ee17713"
   }
  ],
  "reports": {
@@ -24069,7 +24139,10 @@
   "sa3fdc5b87abf": "https://zilliz.com/customers/vipshop",
   "sda5f9be657fc": "https://www.starrocks.io/starrocks-case-studies-and-user-testimonials/",
   "s813067ae3104": "https://news.apache.org/foundation/entry/the-apache-software-foundation-announces68",
-  "s7a7c46ebeda5": "https://kyligence.io/news/kyligence-raises-25-million-led-by-coatue/"
+  "s7a7c46ebeda5": "https://kyligence.io/news/kyligence-raises-25-million-led-by-coatue/",
+  "sa574d75966dc": "https://matrixorigin.cn/blog/matrixorigin-series-a-financing?v=20261105_bdab9cb",
+  "s1a8ff1d7ea42": "https://matrixorigin.cn/blog/mo-pre-a-funding-zh?v=20261010_f59aa58",
+  "s4d271ee17713": "https://techcrunch.com/2022/08/24/zilliz-the-startup-behind-the-milvus-open-source-vector-database-for-ai-applications-raises-60m-and-relocates-to-sf/"
  },
  "taxonomy": [
   "基础软件",

@@ -30,7 +30,11 @@ for(const [q,total,expected] of [
  ['TiDB 的客户案例',1,'CAPCOM'],
  ['Milvus 有哪些应用案例？',1,'唯品会'],
  ['Apache IoTDB 天使轮融资',1,'近1亿元人民币'],
- ['有哪些项目获得融资？',7,'11 条融资记录'],
+ ['有哪些项目获得融资？',9,'14 条融资记录'],
+ ['MatrixOne 融资',1,'超1000万美元'],
+ ['矩阵起源 Pre-A 轮融资',1,'千万美元'],
+ ['世纪互联领投了哪些融资？',1,'Honour Base'],
+ ['Milvus B 轮融资',1,'6000万美元'],
  ['海外投资方有哪些？',0,'没有足够证据']
 ]){
  runQuery(q);assert.equal(cur.length,total,q)
