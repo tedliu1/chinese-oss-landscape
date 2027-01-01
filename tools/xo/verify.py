@@ -18,7 +18,13 @@ import datetime
 funded=set()
 for row in g['relations']:
  if row['role']!='融资公告':continue
- assert row['currency'] in ('USD','CNY')
+ if row['currency'] is None:
+  assert row['amount'] is None and row['qualifier']=='未披露'
+ else:assert row['currency'] in ('USD','CNY')
+ if 'reportedMonth' in row:
+  assert not row['date'] and not row.get('completedMonth')
+  datetime.date.fromisoformat(row['reportedMonth']+'-01')
+ if 'stages' in row:assert len(set(row['stages']))>1 and '合计' in row['round']
  assert row['amount'] is not None or row['qualifier']
  assert not set(row['leadInvestors']).intersection(row['otherInvestors'])
  key=(row['party'],row['round'],row['source'])

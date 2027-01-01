@@ -30,7 +30,7 @@ function language(v){
  field.placeholder=en?'Ask a question or find a project…':tw?'輸入問題、專案或社群名稱…':'输入问题、项目名或社区名…'
  field.setAttribute('aria-label',field.placeholder)
  $('runQuery').textContent=en?'Search':tw?'查詢':'查询'
- document.querySelector('.foot small').innerHTML=en?'Review snapshot · 1 Jan 2027 · v0.9.9':'<button onclick="about()">数据说明</button>　·　v0.9.9　·　评审快照 · 2027 年 1 月 1 日'
+ document.querySelector('.foot small').innerHTML=en?'Review snapshot · 2 Jan 2027 · v0.9.9':'<button onclick="about()">数据说明</button>　·　v0.9.9　·　评审快照 · 2027 年 1 月 2 日'
  if(previous&&field.value===previous)runQuery(previous)
  traditional()
 }

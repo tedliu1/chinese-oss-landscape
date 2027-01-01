@@ -1,7 +1,7 @@
 {
  "version": "0.9.9",
  "schema": "1.0",
- "snapshot": "2027-01-01",
+ "snapshot": "2027-01-02",
  "entities": {
   "e0001": {
    "n": "Apache Dubbo",
@@ -8822,6 +8822,103 @@
    ],
    "alias": "MinerU",
    "primary": "人工智能"
+  },
+  "e0401": {
+   "n": "Colossal-AI",
+   "kind": "项目",
+   "pool": "directory",
+   "id": "e0401",
+   "primary": "人工智能",
+   "gh": "r4c76a88b660a",
+   "desc": "大模型分布式训练和推理工具。",
+   "origin": "创新工场介绍，潞晨科技于 2021 年在北京成立，研发 Colossal-AI。",
+   "alias": "ColossalAI,潞晨科技,潞晨,HPC-AI Tech",
+   "tags": [
+    "商业化案例"
+   ],
+   "links": [
+    [
+     "项目仓库",
+     "https://github.com/hpcaitech/ColossalAI"
+    ],
+    [
+     "背景资料",
+     "https://www.chuangxin.com/blog/600"
+    ]
+   ]
+  },
+  "e0402": {
+   "n": "AutoMQ",
+   "kind": "项目",
+   "pool": "directory",
+   "id": "e0402",
+   "primary": "云计算与基础设施",
+   "gh": "r3bf1e6194712",
+   "desc": "兼容 Kafka 的云原生流数据系统。",
+   "origin": "安托盟丘（杭州）科技有限公司开发，团队来自消息队列与网络基础设施领域。",
+   "alias": "安托盟丘",
+   "tags": [
+    "商业化案例"
+   ],
+   "links": [
+    [
+     "项目仓库",
+     "https://github.com/AutoMQ/automq"
+    ],
+    [
+     "背景资料",
+     "https://m.pedaily.cn/news/525638"
+    ]
+   ]
+  },
+  "e0403": {
+   "n": "Dify",
+   "kind": "项目",
+   "pool": "directory",
+   "id": "e0403",
+   "primary": "人工智能",
+   "gh": "r97dcab4759c8",
+   "desc": "用于搭建智能体和工作流的 AI 应用开发平台。",
+   "origin": "每日经济新闻报道了苏州语灵与 Dify 的产品关系。该线索仅支持团队关联，项目起源待复核。",
+   "alias": "LangGenius",
+   "tags": [
+    "商业化案例"
+   ],
+   "links": [
+    [
+     "项目仓库",
+     "https://github.com/langgenius/dify"
+    ],
+    [
+     "背景资料",
+     "https://www.nbd.com.cn/rss/sohu/articles/3528701.html"
+    ]
+   ],
+   "pending": true
+  },
+  "e0404": {
+   "n": "NebulaGraph",
+   "kind": "项目",
+   "pool": "directory",
+   "id": "e0404",
+   "primary": "数据技术",
+   "gh": "r94a9007fafb5",
+   "desc": "可横向扩展的分布式图数据库。",
+   "origin": "杭州悦数与欧若数网均有该项目研发记录。企业关系和投资事件分别核对。",
+   "alias": "Nebula Graph,悦数科技,杭州悦数",
+   "tags": [
+    "商业化案例"
+   ],
+   "links": [
+    [
+     "项目仓库",
+     "https://github.com/vesoft-inc/nebula"
+    ],
+    [
+     "背景资料",
+     "https://www.36kr.com/p/1915902491951747"
+    ]
+   ]
   }
  },
  "parties": {
@@ -8909,7 +9006,15 @@
   "pd94fa300d4ef": "上汽大众",
   "p2b3d7e6cf201": "唯品会 VIPSHOP",
   "p5ae03952736c": "国家电网",
-  "p04a109180efc": "Trip.com"
+  "p04a109180efc": "Trip.com",
+  "p030a9f5a9c60": "潞晨科技 HPC-AI Tech",
+  "p4aa839771aa4": "安托盟丘 AutoMQ",
+  "pd18aca33a335": "Dify",
+  "p70f1a6ed4c25": "杭州悦数科技",
+  "pd762dc18b675": "睿赛德科技",
+  "pdfe8e5633a58": "北京镜舟科技",
+  "p7a21e4b04e8e": "萝博派对 RoboParty",
+  "p7fc58d21ccef": "北京数变科技"
  },
  "resourceTypes": [
   "硬件设计",
@@ -10117,6 +10222,22 @@
   "r9006": {
    "type": "软件代码",
    "url": "https://github.com/opendatalab/MinerU"
+  },
+  "r4c76a88b660a": {
+   "type": "软件代码",
+   "url": "https://github.com/hpcaitech/ColossalAI"
+  },
+  "r3bf1e6194712": {
+   "type": "软件代码",
+   "url": "https://github.com/AutoMQ/automq"
+  },
+  "r97dcab4759c8": {
+   "type": "软件代码",
+   "url": "https://github.com/langgenius/dify"
+  },
+  "r94a9007fafb5": {
+   "type": "软件代码",
+   "url": "https://github.com/vesoft-inc/nebula"
   }
  },
  "assignments": {
@@ -10930,6 +11051,18 @@
   ],
   "e9006": [
    "r9006"
+  ],
+  "e0401": [
+   "r4c76a88b660a"
+  ],
+  "e0402": [
+   "r3bf1e6194712"
+  ],
+  "e0403": [
+   "r97dcab4759c8"
+  ],
+  "e0404": [
+   "r94a9007fafb5"
   ]
  },
  "domains": {
@@ -11023,7 +11156,8 @@
    "e0162",
    "e0178",
    "e0079",
-   "e9006"
+   "e9006",
+   "e0404"
   ],
   "云计算与基础设施": [
    "e0006",
@@ -11058,7 +11192,8 @@
    "e0196",
    "e0198",
    "e0070",
-   "e0076"
+   "e0076",
+   "e0402"
   ],
   "人工智能": [
    "e0011",
@@ -11278,7 +11413,9 @@
    "e0135",
    "e9002",
    "e9003",
-   "e9006"
+   "e9006",
+   "e0401",
+   "e0403"
   ],
   "社区与组织": [
    "e0012",
@@ -14559,6 +14696,610 @@
    ],
    "otherInvestors": [],
    "checked": "2027-01-01"
+  },
+  {
+   "entity": "e0401",
+   "role": "商业化",
+   "party": "p030a9f5a9c60",
+   "source": "s7e05330c7f2d",
+   "path": "商业服务",
+   "note": "2021 年成立，提供大模型训练与部署平台。项目仓库提供 HPC-AI Cloud 入口。",
+   "models": [
+    "云服务"
+   ],
+   "more": [
+    "s4c76a88b660a",
+    "s2b3a6e4ec8b7"
+   ],
+   "checked": "2027-01-02",
+   "founded": "2021"
+  },
+  {
+   "entity": "e0402",
+   "role": "商业化",
+   "party": "p4aa839771aa4",
+   "source": "sa7ac1b6d69c8",
+   "path": "企业先行",
+   "note": "团队自述 2022 年创立，2023 年 11 月开源流处理引擎。",
+   "models": [
+    "消息队列服务"
+   ],
+   "more": [
+    "sa1f1e10bc05b"
+   ],
+   "checked": "2027-01-02",
+   "founded": "2022",
+   "openYear": 2023
+  },
+  {
+   "entity": "e0403",
+   "role": "商业化",
+   "party": "pd18aca33a335",
+   "source": "sa0bff5585edb",
+   "path": "商业服务",
+   "note": "Dify 团队于 2023 年 3 月创立。融资按品牌公告记录，未归到苏州语灵或其他特定法人。",
+   "models": [
+    "企业服务"
+   ],
+   "more": [
+    "s7299204539e0"
+   ],
+   "checked": "2027-01-02",
+   "founded": "2023-03"
+  },
+  {
+   "entity": "e0404",
+   "role": "商业化",
+   "party": "p70f1a6ed4c25",
+   "source": "sb7d18444c072",
+   "path": "商业服务",
+   "note": "杭州悦数研发企业级图数据库。欧若数网曾参与 NebulaGraph 研发，两家公司的融资分开核实。",
+   "models": [
+    "企业版"
+   ],
+   "more": [
+    "sb614b8a6a9ea",
+    "sd39f1f39b52a"
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "entity": "e0171",
+   "role": "商业化",
+   "party": "pd762dc18b675",
+   "source": "sd7a3a6c970e9",
+   "path": "项目先行",
+   "note": "熊谱翔带领社区于 2006 年开发 RT-Thread，2011 年成立睿赛德电子科技，提供操作系统及技术服务。",
+   "models": [
+    "技术服务"
+   ],
+   "more": [
+    "s28b124412b25",
+    "s6f58d3dbdfd0"
+   ],
+   "checked": "2027-01-02",
+   "founded": "2011-04-15",
+   "publicBy": "2006"
+  },
+  {
+   "entity": "e0055",
+   "role": "商业化",
+   "party": "pdfe8e5633a58",
+   "source": "s73290f13ca33",
+   "path": "商业服务",
+   "note": "2022 年 9 月推出基于 StarRocks 的镜舟商业产品，包含闭源组件、企业支持及解决方案。",
+   "models": [
+    "企业支持"
+   ],
+   "more": [],
+   "checked": "2027-01-02"
+  },
+  {
+   "entity": "e0349",
+   "role": "商业化",
+   "party": "p7a21e4b04e8e",
+   "source": "s1f743d2543e1",
+   "path": "商业服务",
+   "note": "公司成立于 2025 年 2 月，开发开源人形机器人平台 RP1。融资归公司，产品之间不重复统计。",
+   "models": [
+    "机器人硬件"
+   ],
+   "more": [
+    "sa9ff7789358b",
+    "s2a31c6000311"
+   ],
+   "checked": "2027-01-02",
+   "founded": "2025-02"
+  },
+  {
+   "entity": "e0401",
+   "role": "融资公告",
+   "party": "p030a9f5a9c60",
+   "source": "s2b3a6e4ec8b7",
+   "round": "B+ 轮",
+   "date": "",
+   "amount": null,
+   "currency": null,
+   "qualifier": "未披露",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "OPPO",
+    "光环新网",
+    "中文在线"
+   ],
+   "checked": "2027-01-02",
+   "reportedMonth": "2026-12"
+  },
+  {
+   "entity": "e0401",
+   "role": "融资公告",
+   "party": "p030a9f5a9c60",
+   "source": "s2b3a6e4ec8b7",
+   "round": "B 轮",
+   "date": "",
+   "amount": null,
+   "currency": "CNY",
+   "qualifier": "数亿",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "博华产投"
+   ],
+   "checked": "2027-01-02",
+   "reportedMonth": "2026-03"
+  },
+  {
+   "entity": "e0401",
+   "role": "融资公告",
+   "party": "p030a9f5a9c60",
+   "source": "s2b3a6e4ec8b7",
+   "round": "A+++ 轮",
+   "date": "",
+   "amount": null,
+   "currency": null,
+   "qualifier": "未披露",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "亦庄国投"
+   ],
+   "checked": "2027-01-02",
+   "reportedMonth": "2025-02"
+  },
+  {
+   "entity": "e0401",
+   "role": "融资公告",
+   "party": "p030a9f5a9c60",
+   "source": "s2b3a6e4ec8b7",
+   "round": "A++ 轮",
+   "date": "",
+   "amount": null,
+   "currency": "CNY",
+   "qualifier": "数亿",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "北京市人工智能产业投资基金",
+    "领沨资本",
+    "石溪资本",
+    "Capstone Capital"
+   ],
+   "checked": "2027-01-02",
+   "reportedMonth": "2024-09"
+  },
+  {
+   "entity": "e0401",
+   "role": "融资公告",
+   "party": "p030a9f5a9c60",
+   "source": "s2b3a6e4ec8b7",
+   "round": "A+ 轮",
+   "date": "",
+   "amount": 100000000,
+   "currency": "CNY",
+   "qualifier": "近",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "大湾区共同家园发展基金",
+    "新电投资 SingTel Innov8"
+   ],
+   "checked": "2027-01-02",
+   "reportedMonth": "2023-11"
+  },
+  {
+   "entity": "e0401",
+   "role": "融资公告",
+   "party": "p030a9f5a9c60",
+   "source": "s1d0712355714",
+   "round": "A 轮",
+   "date": "2023-05-22",
+   "amount": null,
+   "currency": "CNY",
+   "qualifier": "数亿",
+   "leadInvestors": [],
+   "otherInvestors": [],
+   "checked": "2027-01-02",
+   "more": [
+    "s2b3a6e4ec8b7"
+   ]
+  },
+  {
+   "entity": "e0401",
+   "role": "融资公告",
+   "party": "p030a9f5a9c60",
+   "source": "s7e05330c7f2d",
+   "round": "种子轮及天使轮合计",
+   "date": "2022-09-01",
+   "amount": 6000000,
+   "currency": "USD",
+   "qualifier": "",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "创新工场",
+    "真格基金",
+    "蓝驰创投"
+   ],
+   "checked": "2027-01-02",
+   "stages": [
+    "种子轮",
+    "天使轮"
+   ]
+  },
+  {
+   "entity": "e0402",
+   "role": "融资公告",
+   "party": "p4aa839771aa4",
+   "source": "sa1f1e10bc05b",
+   "round": "天使轮及天使+轮合计",
+   "date": "2023-11-20",
+   "amount": 100000000,
+   "currency": "CNY",
+   "qualifier": "近",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "元璟资本",
+    "金沙江创投",
+    "银杏谷资本",
+    "初心资本"
+   ],
+   "checked": "2027-01-02",
+   "stages": [
+    "天使轮",
+    "天使+轮"
+   ]
+  },
+  {
+   "entity": "e0403",
+   "role": "融资公告",
+   "party": "pd18aca33a335",
+   "source": "sa0bff5585edb",
+   "round": "Pre-A 轮",
+   "date": "2026-03-10",
+   "amount": 30000000,
+   "currency": "USD",
+   "qualifier": "",
+   "leadInvestors": [
+    "HSG"
+   ],
+   "otherInvestors": [
+    "GL Ventures",
+    "Alt-Alpha Capital",
+    "5Y Capital",
+    "Mizuho Leaguer Investment",
+    "NYX Ventures"
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "entity": "e0404",
+   "role": "融资公告",
+   "party": "p70f1a6ed4c25",
+   "source": "sb7d18444c072",
+   "round": "A 轮",
+   "date": "2022-09-15",
+   "amount": null,
+   "currency": "USD",
+   "qualifier": "数千万",
+   "leadInvestors": [
+    "时代资本"
+   ],
+   "otherInvestors": [
+    "经纬创投",
+    "红点中国",
+    "源码资本"
+   ],
+   "checked": "2027-01-02",
+   "more": [
+    "sb614b8a6a9ea"
+   ]
+  },
+  {
+   "entity": "e0171",
+   "role": "融资公告",
+   "party": "pd762dc18b675",
+   "source": "s6f58d3dbdfd0",
+   "round": "股权融资",
+   "date": "",
+   "amount": null,
+   "currency": null,
+   "qualifier": "未披露",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "华秋电路"
+   ],
+   "checked": "2027-01-02",
+   "reportedMonth": "2020-01"
+  },
+  {
+   "entity": "e0171",
+   "role": "融资公告",
+   "party": "pd762dc18b675",
+   "source": "s889899fcaddc",
+   "round": "B 轮",
+   "date": "2019-11-26",
+   "amount": 100000000,
+   "currency": "CNY",
+   "qualifier": "近",
+   "leadInvestors": [
+    "GGV 纪源资本"
+   ],
+   "otherInvestors": [
+    "君联资本"
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "entity": "e0171",
+   "role": "融资公告",
+   "party": "pd762dc18b675",
+   "source": "s6f58d3dbdfd0",
+   "round": "A 轮",
+   "date": "",
+   "amount": null,
+   "currency": "USD",
+   "qualifier": "数百万",
+   "leadInvestors": [
+    "君联资本"
+   ],
+   "otherInvestors": [],
+   "checked": "2027-01-02",
+   "more": [
+    "s889899fcaddc"
+   ],
+   "reportedMonth": "2018-06"
+  },
+  {
+   "entity": "e0171",
+   "role": "融资公告",
+   "party": "pd762dc18b675",
+   "source": "s6f58d3dbdfd0",
+   "round": "天使轮",
+   "date": "",
+   "amount": 10000000,
+   "currency": "CNY",
+   "qualifier": "近",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "华强聚丰",
+    "驰星创投"
+   ],
+   "checked": "2027-01-02",
+   "reportedMonth": "2017-07"
+  },
+  {
+   "entity": "e0349",
+   "role": "融资公告",
+   "party": "p7a21e4b04e8e",
+   "source": "s0cdd791366d1",
+   "round": "天使++轮及 Pre-A 轮合计",
+   "date": "2026-07-15",
+   "amount": 500000000,
+   "currency": "CNY",
+   "qualifier": "近",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "顺为资本",
+    "经纬创投",
+    "小米战投",
+    "商汤国香",
+    "宁德时代"
+   ],
+   "checked": "2027-01-02",
+   "stages": [
+    "天使++轮",
+    "Pre-A 轮"
+   ]
+  },
+  {
+   "entity": "e0349",
+   "role": "融资公告",
+   "party": "p7a21e4b04e8e",
+   "source": "sa9ff7789358b",
+   "round": "天使+轮",
+   "date": "2026-05-19",
+   "amount": null,
+   "currency": "USD",
+   "qualifier": "数千万",
+   "leadInvestors": [
+    "顺为资本"
+   ],
+   "otherInvestors": [
+    "小米战投"
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "entity": "e0349",
+   "role": "融资公告",
+   "party": "p7a21e4b04e8e",
+   "source": "s72962b8c95a3",
+   "round": "天使轮",
+   "date": "2026-03-31",
+   "amount": 20000000,
+   "currency": "USD",
+   "qualifier": "",
+   "leadInvestors": [
+    "商汤国香资本",
+    "经纬创投"
+   ],
+   "otherInvestors": [
+    "浦东创投",
+    "上海未来产业基金",
+    "安创资本",
+    "赛纳资本",
+    "百川资本"
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "entity": "e0349",
+   "role": "融资公告",
+   "party": "p7a21e4b04e8e",
+   "source": "s2a31c6000311",
+   "round": "种子+轮",
+   "date": "2025-12-16",
+   "amount": null,
+   "currency": null,
+   "qualifier": "未披露",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "商汤国香资本",
+    "BV 百度风投",
+    "华映资本"
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "entity": "e0172",
+   "role": "融资公告",
+   "party": "pf95e5df9121e",
+   "source": "sac9a7bcf0e90",
+   "round": "天使轮",
+   "date": "2018-10-12",
+   "amount": null,
+   "currency": "CNY",
+   "qualifier": "数百万",
+   "leadInvestors": [
+    "华创资本"
+   ],
+   "otherInvestors": [
+    "清源创投"
+   ],
+   "checked": "2027-01-02"
+  },
+  {
+   "entity": "e0160",
+   "role": "融资公告",
+   "party": "p7fc58d21ccef",
+   "source": "scbaf480a451d",
+   "round": "天使轮",
+   "date": "",
+   "amount": null,
+   "currency": "USD",
+   "qualifier": "数百万",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "九合创投",
+    "高瓴创投",
+    "华创资本"
+   ],
+   "checked": "2027-01-02",
+   "reportedMonth": "2021-08"
+  },
+  {
+   "entity": "e0160",
+   "role": "融资公告",
+   "party": "p7fc58d21ccef",
+   "source": "scbaf480a451d",
+   "round": "种子轮",
+   "date": "",
+   "amount": null,
+   "currency": null,
+   "qualifier": "未披露",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "九合创投",
+    "华创资本"
+   ],
+   "checked": "2027-01-02",
+   "reportedMonth": "2021-05"
+  },
+  {
+   "entity": "e0006",
+   "role": "融资公告",
+   "party": "p95e21c637db6",
+   "source": "sc87e6eb53b0a",
+   "round": "A+ 轮",
+   "date": "",
+   "amount": null,
+   "currency": "USD",
+   "qualifier": "数百万",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "真格基金",
+    "经纬创投",
+    "顺为资本"
+   ],
+   "checked": "2027-01-02",
+   "reportedMonth": "2021-06"
+  },
+  {
+   "entity": "e0006",
+   "role": "融资公告",
+   "party": "p95e21c637db6",
+   "source": "sc87e6eb53b0a",
+   "round": "A 轮",
+   "date": "",
+   "amount": null,
+   "currency": "USD",
+   "qualifier": "数百万",
+   "leadInvestors": [
+    "顺为资本"
+   ],
+   "otherInvestors": [
+    "真格基金"
+   ],
+   "checked": "2027-01-02",
+   "more": [
+    "s97a8528c0b7e"
+   ],
+   "reportedMonth": "2021-03"
+  },
+  {
+   "entity": "e0006",
+   "role": "融资公告",
+   "party": "p95e21c637db6",
+   "source": "sc87e6eb53b0a",
+   "round": "Pre-A 轮",
+   "date": "",
+   "amount": null,
+   "currency": "USD",
+   "qualifier": "百万级",
+   "leadInvestors": [
+    "真成投资"
+   ],
+   "otherInvestors": [
+    "真格基金"
+   ],
+   "checked": "2027-01-02",
+   "more": [
+    "s97a8528c0b7e"
+   ],
+   "reportedMonth": "2021-02"
+  },
+  {
+   "entity": "e0006",
+   "role": "融资公告",
+   "party": "p95e21c637db6",
+   "source": "sc87e6eb53b0a",
+   "round": "天使轮",
+   "date": "",
+   "amount": null,
+   "currency": "USD",
+   "qualifier": "百万级",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "真成投资",
+    "真格基金"
+   ],
+   "checked": "2027-01-02",
+   "reportedMonth": "2020-12"
   }
  ],
  "observations": [
@@ -23351,6 +24092,72 @@
    "date": "2022-08-24",
    "event": "Zilliz · B 轮追加融资公告",
    "source": "s4d271ee17713"
+  },
+  {
+   "entity": "e0401",
+   "date": "2023-05-22",
+   "event": "潞晨科技 HPC-AI Tech · A 轮融资披露",
+   "source": "s1d0712355714"
+  },
+  {
+   "entity": "e0401",
+   "date": "2022-09-01",
+   "event": "潞晨科技 HPC-AI Tech · 种子轮及天使轮合计融资披露",
+   "source": "s7e05330c7f2d"
+  },
+  {
+   "entity": "e0402",
+   "date": "2023-11-20",
+   "event": "安托盟丘 AutoMQ · 天使轮及天使+轮合计融资披露",
+   "source": "sa1f1e10bc05b"
+  },
+  {
+   "entity": "e0403",
+   "date": "2026-03-10",
+   "event": "Dify · Pre-A 轮融资披露",
+   "source": "sa0bff5585edb"
+  },
+  {
+   "entity": "e0404",
+   "date": "2022-09-15",
+   "event": "杭州悦数科技 · A 轮融资披露",
+   "source": "sb7d18444c072"
+  },
+  {
+   "entity": "e0171",
+   "date": "2019-11-26",
+   "event": "睿赛德科技 · B 轮融资披露",
+   "source": "s889899fcaddc"
+  },
+  {
+   "entity": "e0349",
+   "date": "2026-07-15",
+   "event": "萝博派对 RoboParty · 天使++轮及 Pre-A 轮合计融资披露",
+   "source": "s0cdd791366d1"
+  },
+  {
+   "entity": "e0349",
+   "date": "2026-05-19",
+   "event": "萝博派对 RoboParty · 天使+轮融资披露",
+   "source": "sa9ff7789358b"
+  },
+  {
+   "entity": "e0349",
+   "date": "2026-03-31",
+   "event": "萝博派对 RoboParty · 天使轮融资披露",
+   "source": "s72962b8c95a3"
+  },
+  {
+   "entity": "e0349",
+   "date": "2025-12-16",
+   "event": "萝博派对 RoboParty · 种子+轮融资披露",
+   "source": "s2a31c6000311"
+  },
+  {
+   "entity": "e0172",
+   "date": "2018-10-12",
+   "event": "Juicedata · 天使轮融资披露",
+   "source": "sac9a7bcf0e90"
   }
  ],
  "reports": {
@@ -24142,7 +24949,32 @@
   "s7a7c46ebeda5": "https://kyligence.io/news/kyligence-raises-25-million-led-by-coatue/",
   "sa574d75966dc": "https://matrixorigin.cn/blog/matrixorigin-series-a-financing?v=20261105_bdab9cb",
   "s1a8ff1d7ea42": "https://matrixorigin.cn/blog/mo-pre-a-funding-zh?v=20261010_f59aa58",
-  "s4d271ee17713": "https://techcrunch.com/2022/08/24/zilliz-the-startup-behind-the-milvus-open-source-vector-database-for-ai-applications-raises-60m-and-relocates-to-sf/"
+  "s4d271ee17713": "https://techcrunch.com/2022/08/24/zilliz-the-startup-behind-the-milvus-open-source-vector-database-for-ai-applications-raises-60m-and-relocates-to-sf/",
+  "s7e05330c7f2d": "https://www.chuangxin.com/blog/600",
+  "s4c76a88b660a": "https://github.com/hpcaitech/ColossalAI",
+  "s2b3a6e4ec8b7": "https://pitchhub.36kr.com/project/1678554927068166",
+  "sa7ac1b6d69c8": "https://www.automq.com/about",
+  "sa1f1e10bc05b": "https://m.pedaily.cn/news/525638",
+  "sa0bff5585edb": "https://www.dify.ai/blog/dify-raises-30m-tomorrow-s-organizations-will-be-built-by-people-and-agents",
+  "s7299204539e0": "https://www.nbd.com.cn/rss/sohu/articles/3528701.html",
+  "sb7d18444c072": "https://www.36kr.com/p/1915902491951747",
+  "sb614b8a6a9ea": "https://pitchhub.36kr.com/project/1916339365360647",
+  "sd39f1f39b52a": "https://pitchhub.36kr.com/project/1678520793232393",
+  "sd7a3a6c970e9": "https://www.rt-thread.com/col15/list.html",
+  "s28b124412b25": "https://www.rt-thread.org/about.html",
+  "s6f58d3dbdfd0": "https://pitchhub.36kr.com/project/2144698245891330",
+  "s73290f13ca33": "https://www.mirrorship.cn/zh-CN/news/d/summit2022-04",
+  "s1f743d2543e1": "https://github.com/Roboparty/RP1",
+  "sa9ff7789358b": "https://finance.eastmoney.com/a/202605193741805567.html",
+  "s2a31c6000311": "https://eu.36kr.com/zh/p/3597598484497161",
+  "s1d0712355714": "https://www.36kr.com/p/2267038353841927",
+  "s889899fcaddc": "https://www.eepw.com.cn/article/201911/407495.htm",
+  "s0cdd791366d1": "https://eu.36kr.com/zh/p/3896298378331264",
+  "s72962b8c95a3": "https://finance.sina.com.cn/tech/roll/2026-03-31/doc-inhsvwpy3450161.shtml",
+  "sac9a7bcf0e90": "https://cn.technode.com/post/2018-10-12/juicedata/",
+  "scbaf480a451d": "https://pitchhub.36kr.com/project/1713088949741824",
+  "sc87e6eb53b0a": "https://pitchhub.36kr.com/project/1713102813423879",
+  "s97a8528c0b7e": "https://www.infoq.cn/article/GjqRuZMOdoDPXDlYiC4r"
  },
  "taxonomy": [
   "基础软件",

@@ -76,7 +76,7 @@ for a in g['relations']:
   x.setdefault('don','');x.setdefault('stage','');x.setdefault('phase','');x.setdefault('dontext','');x['f']=name
   if k=='捐赠':x.update(don=u,dontext=a['basis'])
   else:x.update(stage=u,phase=a['phase'])
- elif k=='融资公告':x.setdefault('fund',[]).append([name,a['round'],a['date'],u,commerce.financing(a),a.get('completedMonth',''),a['leadInvestors']+a['otherInvestors'],a['leadInvestors']])
+ elif k=='融资公告':x.setdefault('fund',[]).append([name,a['round'],a['date'],u,commerce.financing(a),a.get('completedMonth',''),a['leadInvestors']+a['otherInvestors'],a['leadInvestors'],a.get('reportedMonth',''),a.get('stages',[])])
  elif k=='商业化':
   x['businessModels']=a.get('models',[])
   x['biz']=[a['path'],name,a['note'],u]+[g['sources'][v] for v in a['more']]
