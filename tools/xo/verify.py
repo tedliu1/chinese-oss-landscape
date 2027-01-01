@@ -12,3 +12,22 @@ assert not c.execute("select entity from event where date(date||case when length
 print('各类记录',list(c.execute("select pool,kind,count(*) from entity group by pool,kind")))
 print('统计期与样本',list(c.execute("select scope,min(period),max(period),count(distinct entity),count(*) from metric group by scope")))
 print('Apache 毕业样本及平均天数',c.execute("""select count(*),round(avg(julianday(b.date)-julianday(a.date))) from event a join event b using(entity) where a.event='进入 Apache 孵化器' and b.event='从 Apache 孵化器毕业'""").fetchone())
+
+# An announcement can combine rounds. A reporting month is not a publication day.
+import datetime
+funded=set()
+for row in g['relations']:
+ if row['role']!='融资公告':continue
+ assert row['currency'] in ('USD','CNY')
+ assert row['amount'] is not None or row['qualifier']
+ assert not set(row['leadInvestors']).intersection(row['otherInvestors'])
+ key=(row['party'],row['round'],row['source'])
+ assert key not in funded
+ funded.add(key)
+ if row['date']:
+  datetime.date.fromisoformat(row['date'])
+  assert any(event['source']==row['source'] and event['entity']==row['entity'] and event['date']==row['date'] for event in g['events'])
+for row in g['relations']:
+ if row['role']=='商业化' and row.get('founded') and row['path']=='项目先行':
+  assert int(str(row.get('openYear') or row.get('publicBy'))[:4]) < int(row['founded'][:4])
+print('商业化、融资及应用案例',list(c.execute("""select role,count(*),count(distinct relation.entity) from relation join entity on relation.entity=entity.id where entity.kind='项目' and role in ('商业化','融资公告','应用案例') group by role""")))

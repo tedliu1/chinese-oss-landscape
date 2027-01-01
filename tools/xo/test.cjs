@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert')
 const els={},el=id=>els[id]??={children:[],classList:{add(){},remove(){}},lastChild:{},blur(){},setAttribute(){},addEventListener(){},replaceChildren(){},insertAdjacentHTML(){},append(){},showModal(){}}
 const document={body:el('body'),documentElement:{},getElementById:el,querySelector:el,createElement:el,createTreeWalker:()=>({nextNode:()=>false})}
-const code=fs.readFileSync(__dirname+'/xO-v0.9.8.html','utf8').split('<script>')[1].split('</script>')[0]
+const code=fs.readFileSync(__dirname+'/xO-v0.9.9.html','utf8').split('<script>')[1].split('</script>')[0]
 vm.runInNewContext(code+`
 for(let i=0;i<7;i++){
  runQuery(samples[i][1])
@@ -19,6 +19,22 @@ for(const t of ['有哪些 AI 项目？','科学计算','區塊鏈','ABACUS','Mi
  runQuery(t)
  console.log(t,cur.length,$('answer').innerHTML.replace(/<[^>]*>/g,'').slice(0,52))
  assert($('answer').innerHTML)
+}
+for(const [q,total,expected] of [
+ ['哪些项目后来成立了公司？',5,'Kyligence'],
+ ['JumpServer 被谁收购？',1,'飞致云'],
+ ['Kyligence 的融资情况',1,'7000万美元'],
+ ['TDengine 融资',1,'4700万美元'],
+ ['哪些项目按年订阅？',3,'MeterSphere'],
+ ['红杉中国领投了哪些融资？',1,'Timecho'],
+ ['TiDB 的客户案例',1,'CAPCOM'],
+ ['Milvus 有哪些应用案例？',1,'唯品会'],
+ ['Apache IoTDB 天使轮融资',1,'近1亿元人民币'],
+ ['有哪些项目获得融资？',7,'11 条融资记录'],
+ ['海外投资方有哪些？',0,'没有足够证据']
+]){
+ runQuery(q);assert.equal(cur.length,total,q)
+ assert($('answer').innerHTML.includes(expected),q)
 }
 language('en')
 for(const t of domainsEN){runQuery(t);assert(!$('answer').innerHTML.includes('No matches'),t)}

@@ -1,3 +1,4 @@
+import commerce
 """Run python build.py with Python 3.10+. Only the standard library is needed."""
 from pathlib import Path
 import sqlite3,json,collections
@@ -75,8 +76,10 @@ for a in g['relations']:
   x.setdefault('don','');x.setdefault('stage','');x.setdefault('phase','');x.setdefault('dontext','');x['f']=name
   if k=='捐赠':x.update(don=u,dontext=a['basis'])
   else:x.update(stage=u,phase=a['phase'])
- elif k=='融资公告':x.setdefault('fund',[]).append([name,a['round'],a['date'],u])
- elif k=='商业化':x['biz']=[a['path'],name,a['note'],u]+[g['sources'][v] for v in a['more']]
+ elif k=='融资公告':x.setdefault('fund',[]).append([name,a['round'],a['date'],u,commerce.financing(a),a.get('completedMonth',''),a['leadInvestors']+a['otherInvestors'],a['leadInvestors']])
+ elif k=='商业化':
+  x['businessModels']=a.get('models',[])
+  x['biz']=[a['path'],name,a['note'],u]+[g['sources'][v] for v in a['more']]
  elif k=='产品与服务':x.setdefault('rel',[]).append(dict(a['detail'],party=name,url=u))
  elif k=='关联项目':x['parentId']=a['target'];check(x['hf'] in rows[a['target']]['resources'],x['id'])
  elif k=='发布团队':x['by']=name
@@ -128,8 +131,10 @@ for metric in ('openrank','activity'):
  measured.sort(key=lambda x:x[metric][-1],reverse=True)
  stats+=f" 2026年11月 {metric} 有值仓库 {len(measured)} 个，前3 名 "+'、'.join(f"{x['n']} {x[metric][-1]}" for x in measured[:3])
 stats+='。健康度默认展示 OpenRank，按用户指明的指标回答。'
-packed=base64.b64encode(zlib.compress(dump([stats,list(map(fact,entries))]).encode(),9)).decode()
+stats+=commerce.summary(entries)
+retrieval=list(map(fact,entries))+commerce.evidence(entries)
+packed=base64.b64encode(zlib.compress(dump([stats,retrieval]).encode(),9)).decode()
 flow=json.loads((root/'chatflow.json').read_text(encoding='utf8'))
 flow['workflow']['graph']['nodes'][1]['data']['code']=(root/'retrieve.py').read_text(encoding='utf8').replace('__DATA__',packed)
 (root/'xo.yml').write_text(dump(flow),encoding='utf8')
-(root/'context.mjs').write_text('export const stats='+dump(stats)+',rows='+dump(list(map(fact,entries)))+'\n',encoding='utf8')
+(root/'context.mjs').write_text('export const stats='+dump(stats)+',rows='+dump(retrieval)+'\n',encoding='utf8')

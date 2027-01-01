@@ -30,7 +30,7 @@ function language(v){
  field.placeholder=en?'Ask a question or find a project…':tw?'輸入問題、專案或社群名稱…':'输入问题、项目名或社区名…'
  field.setAttribute('aria-label',field.placeholder)
  $('runQuery').textContent=en?'Search':tw?'查詢':'查询'
- document.querySelector('.foot small').innerHTML=en?'Review snapshot · 1 Jan 2027 · v0.9.8':'<button onclick="about()">数据说明</button>　·　v0.9.8　·　评审快照 · 2027 年 1 月 1 日'
+ document.querySelector('.foot small').innerHTML=en?'Review snapshot · 1 Jan 2027 · v0.9.9':'<button onclick="about()">数据说明</button>　·　v0.9.9　·　评审快照 · 2027 年 1 月 1 日'
  if(previous&&field.value===previous)runQuery(previous)
  traditional()
 }
@@ -62,7 +62,7 @@ function english(q){
  let i=domainsEN.findIndex(t=>s.includes(t.toLowerCase()))
  if(i<0)i=categories.findLastIndex(re=>re.test(s))
  const names=D.filter(x=>[short(x.n),x.alias,x.by].some(t=>t&&String(t).length>=3&&s.includes(String(t).toLowerCase())))
- let a=names.length?names:i>=0?D.filter(x=>fields(x).includes(db.taxonomy[i])):/communit/.test(s)?groups:/commercial|startup/.test(s)?D.filter(x=>x.biz.length):/foundation/.test(s)?D.filter(x=>x.f):/model/.test(s)?models:/domains|categories|fields/.test(s)||all?D:D.filter(x=>x.words.includes(norm(q)))
+ let a=names.length?names:i>=0?D.filter(x=>fields(x).includes(db.taxonomy[i])):/communit/.test(s)?groups:/startup/.test(s)?D.filter(x=>x.biz[0]==='项目先行'):/funding|financing/.test(s)?D.filter(x=>x.fund.length):/commercial/.test(s)?D.filter(x=>x.biz.length):/foundation/.test(s)?D.filter(x=>x.f):/model/.test(s)?models:/domains|categories|fields/.test(s)||all?D:D.filter(x=>x.words.includes(norm(q)))
  if(/\bprojects?\b/.test(s))a=a.filter(x=>x.kind==='项目')
  if(/\bmodels?\b/.test(s))a=a.filter(x=>x.kind==='模型')
  const main=document.querySelector('main');main.hidden=false;document.body.classList.remove('empty')

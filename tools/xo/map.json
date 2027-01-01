@@ -1,5 +1,5 @@
 {
- "version": "0.9.8",
+ "version": "0.9.9",
  "schema": "1.0",
  "snapshot": "2027-01-01",
  "entities": {
@@ -8895,7 +8895,21 @@
   "pd1a5164bc341": "中国移动研究院",
   "p2c014f8f8986": "Cursor",
   "p1b817f9efc97": "Hugging Face",
-  "pf394cc2a6da7": "Perplexity"
+  "pf394cc2a6da7": "Perplexity",
+  "pab880312dd73": "Kyligence",
+  "p6cd6052c35e0": "SphereEx",
+  "pfb08d382df14": "天谋科技 Timecho",
+  "pcbee116791f2": "涛思数据 TAOS Data",
+  "pa5cd72184f42": "飞致云 FIT2CLOUD",
+  "paf64f36b36fc": "白鲸开源",
+  "p26c3378199f3": "矩阵起源",
+  "pa4d357ec7c90": "凌霞软件",
+  "p7554e19bb041": "CAPCOM",
+  "pd5cc13eb9cfc": "网易游戏",
+  "pd94fa300d4ef": "上汽大众",
+  "p2b3d7e6cf201": "唯品会 VIPSHOP",
+  "p5ae03952736c": "国家电网",
+  "p04a109180efc": "Trip.com"
  },
  "resourceTypes": [
   "硬件设计",
@@ -11623,7 +11637,16 @@
    "party": "pdf38c6e302c9",
    "source": "s2e5da416d906",
    "round": "天使轮及天使+轮合计",
-   "date": "2022-05-10"
+   "date": "2022-05-10",
+   "currency": "CNY",
+   "amount": 300000000,
+   "qualifier": "超过",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "IDG 资本",
+    "红杉中国"
+   ],
+   "checked": "2027-01-01"
   },
   {
    "entity": "e0006",
@@ -11987,7 +12010,16 @@
    "party": "p29bee8ea2345",
    "source": "s8239c9399a9b",
    "round": "C 轮",
-   "date": "2018-09-11"
+   "date": "2018-09-11",
+   "currency": "USD",
+   "amount": 50000000,
+   "qualifier": "",
+   "leadInvestors": [
+    "复星",
+    "晨兴资本"
+   ],
+   "otherInvestors": [],
+   "checked": "2027-01-01"
   },
   {
    "entity": "e0028",
@@ -11995,7 +12027,19 @@
    "party": "p29bee8ea2345",
    "source": "s8e7a0de5cd58",
    "round": "D 轮",
-   "date": ""
+   "date": "",
+   "currency": "USD",
+   "amount": 270000000,
+   "qualifier": "",
+   "leadInvestors": [
+    "GGV Capital",
+    "Access Technology Ventures",
+    "Anatole Investment",
+    "Jeneration Capital",
+    "5Y Capital"
+   ],
+   "otherInvestors": [],
+   "checked": "2027-01-01"
   },
   {
    "entity": "e0031",
@@ -12937,7 +12981,19 @@
    "party": "pc2b9cf933f15",
    "source": "sf2b72872a5ed",
    "round": "B 轮",
-   "date": "2020-12-31"
+   "date": "2020-12-31",
+   "currency": "CNY",
+   "amount": 150000000,
+   "qualifier": "近",
+   "leadInvestors": [
+    "高瓴创投"
+   ],
+   "otherInvestors": [
+    "GGV 纪源资本",
+    "嘉御基金",
+    "东方富海"
+   ],
+   "checked": "2027-01-01"
   },
   {
    "entity": "e0156",
@@ -12955,7 +13011,10 @@
    "source": "s1f1605e94292",
    "path": "商业服务",
    "note": "微服务引擎 MSE 提供 Nacos 企业版。",
-   "more": []
+   "more": [],
+   "models": [
+    "企业版"
+   ]
   },
   {
    "entity": "e0160",
@@ -12964,7 +13023,10 @@
    "source": "sb24f95c96976",
    "path": "商业服务",
    "note": "团队提供云数据分析服务，并公开分享 SaaS 出海实践。",
-   "more": []
+   "more": [],
+   "models": [
+    "云服务"
+   ]
   },
   {
    "entity": "e0172",
@@ -12973,7 +13035,10 @@
    "source": "s8c9a424c68de",
    "path": "企业先行",
    "note": "2017 年 4 月公司成立，2017 年 10 月推出云服务，2021 年 1 月开源社区版。",
-   "more": []
+   "more": [],
+   "models": [
+    "云服务"
+   ]
   },
   {
    "entity": "e0177",
@@ -14089,6 +14154,359 @@
    "party": "pf394cc2a6da7",
    "source": "sf4eb0208bc1d",
    "note": "Computer 中提供 DeepSeek V4 Pro"
+  },
+  {
+   "entity": "e0112",
+   "role": "商业化",
+   "party": "pab880312dd73",
+   "source": "s029763719f99",
+   "checked": "2027-01-01",
+   "path": "项目先行",
+   "note": "eBay 于 2014 年开源 Kylin，原创团队于 2016 年成立 Kyligence，推出云端分析产品。",
+   "models": [
+    "云服务"
+   ],
+   "more": [
+    "s78cf36381252"
+   ],
+   "openYear": 2014,
+   "founded": "2016"
+  },
+  {
+   "entity": "e0007",
+   "role": "商业化",
+   "party": "p6cd6052c35e0",
+   "source": "s21eeb61f1cb6",
+   "checked": "2027-01-01",
+   "path": "项目先行",
+   "note": "ShardingSphere 于 2020 年已是 Apache 顶级项目，核心成员于 2021 年 4 月成立 SphereEx，提供数据库中间件产品与服务。",
+   "models": [
+    "企业服务"
+   ],
+   "more": [
+    "s81f6e5528a4e"
+   ],
+   "publicBy": "2020-04",
+   "founded": "2021-04"
+  },
+  {
+   "entity": "e0110",
+   "role": "商业化",
+   "party": "pfb08d382df14",
+   "source": "s53043835e645",
+   "checked": "2027-01-01",
+   "path": "项目先行",
+   "note": "IoTDB 于 2018 年进入 Apache 孵化器，核心团队于 2021 年 10 月成立天谋科技，提供工业时序数据库产品和服务。",
+   "models": [
+    "企业服务"
+   ],
+   "more": [
+    "s66986dff8eb6",
+    "s813067ae3104"
+   ],
+   "publicBy": "2018-11",
+   "founded": "2021-10"
+  },
+  {
+   "entity": "e0029",
+   "role": "商业化",
+   "party": "pcbee116791f2",
+   "source": "s55ccc908f2c0",
+   "checked": "2027-01-01",
+   "path": "企业先行",
+   "note": "涛思数据成立于 2017 年，2019 年 7 月开源 TDengine 社区版。",
+   "models": [],
+   "more": [],
+   "founded": "2017",
+   "openYear": 2019
+  },
+  {
+   "entity": "e0030",
+   "role": "商业化",
+   "party": "pa5cd72184f42",
+   "source": "s4695b95f0b07",
+   "checked": "2027-01-01",
+   "path": "项目并购",
+   "note": "飞致云于 2017 年宣布并购 JumpServer。企业版按年订阅，提供功能增强和企业支持。",
+   "models": [
+    "企业版",
+    "按年订阅",
+    "企业支持"
+   ],
+   "more": [
+    "s373e840f6210"
+   ]
+  },
+  {
+   "entity": "e0145",
+   "role": "商业化",
+   "party": "pa5cd72184f42",
+   "source": "s373e840f6210",
+   "checked": "2027-01-01",
+   "path": "商业服务",
+   "note": "1Panel 专业版提供 V2 版本买断，按套销售。",
+   "models": [
+    "版本买断"
+   ],
+   "more": []
+  },
+  {
+   "entity": "e0153",
+   "role": "商业化",
+   "party": "pa5cd72184f42",
+   "source": "s373e840f6210",
+   "checked": "2027-01-01",
+   "path": "商业服务",
+   "note": "DataEase 企业版按套按年订阅，含增强包和原厂支持。",
+   "models": [
+    "企业版",
+    "按年订阅",
+    "企业支持"
+   ],
+   "more": []
+  },
+  {
+   "entity": "e0183",
+   "role": "商业化",
+   "party": "pa5cd72184f42",
+   "source": "s373e840f6210",
+   "checked": "2027-01-01",
+   "path": "商业服务",
+   "note": "MeterSphere 企业版按用户数按年订阅，含增强包和原厂支持。",
+   "models": [
+    "企业版",
+    "按年订阅",
+    "企业支持"
+   ],
+   "more": []
+  },
+  {
+   "entity": "e0009",
+   "role": "商业化",
+   "party": "paf64f36b36fc",
+   "source": "sd19d571be38d",
+   "checked": "2027-01-01",
+   "path": "商业服务",
+   "note": "WhaleScheduler 在 DolphinScheduler 基础上增加企业级调度与安全功能。",
+   "models": [
+    "企业版"
+   ],
+   "more": []
+  },
+  {
+   "entity": "e0122",
+   "role": "商业化",
+   "party": "paf64f36b36fc",
+   "source": "s1a9eb3fb678c",
+   "checked": "2027-01-01",
+   "path": "商业服务",
+   "note": "WhaleTunnel 基于 SeaTunnel 提供商业数据集成和可视化管理。",
+   "models": [
+    "商业产品"
+   ],
+   "more": []
+  },
+  {
+   "entity": "e0162",
+   "role": "商业化",
+   "party": "p26c3378199f3",
+   "source": "s961bca07ff91",
+   "checked": "2027-01-01",
+   "path": "商业服务",
+   "note": "MatrixOne 提供社区版和企业版，企业版含专属方案和技术支持。",
+   "models": [
+    "企业版",
+    "企业支持"
+   ],
+   "more": []
+  },
+  {
+   "entity": "e0185",
+   "role": "商业化",
+   "party": "pa4d357ec7c90",
+   "source": "s4c3fcee03b6b",
+   "checked": "2027-01-01",
+   "path": "商业服务",
+   "note": "Halo 发布了自 2027 年 1 月起生效的付费版价格公告。",
+   "models": [
+    "付费版"
+   ],
+   "more": []
+  },
+  {
+   "entity": "e0112",
+   "role": "融资公告",
+   "party": "pab880312dd73",
+   "source": "s3f26fe4894bf",
+   "checked": "2027-01-01",
+   "round": "种子轮",
+   "date": "2016-08-02",
+   "currency": "USD",
+   "amount": null,
+   "qualifier": "数百万",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "Redpoint Ventures"
+   ]
+  },
+  {
+   "entity": "e0112",
+   "role": "融资公告",
+   "party": "pab880312dd73",
+   "source": "s7a7c46ebeda5",
+   "checked": "2027-01-01",
+   "round": "C 轮",
+   "date": "2019-03-28",
+   "currency": "USD",
+   "amount": 25000000,
+   "qualifier": "",
+   "leadInvestors": [
+    "Coatue"
+   ],
+   "otherInvestors": []
+  },
+  {
+   "entity": "e0112",
+   "role": "融资公告",
+   "party": "pab880312dd73",
+   "source": "s029763719f99",
+   "checked": "2027-01-01",
+   "round": "D 轮",
+   "date": "2021-04-20",
+   "currency": "USD",
+   "amount": 70000000,
+   "qualifier": "",
+   "leadInvestors": [
+    "浦银国际 SPDB International"
+   ],
+   "otherInvestors": []
+  },
+  {
+   "entity": "e0029",
+   "role": "融资公告",
+   "party": "pcbee116791f2",
+   "source": "s55ccc908f2c0",
+   "checked": "2027-01-01",
+   "round": "B 轮",
+   "date": "2021-05-24",
+   "currency": "USD",
+   "amount": 47000000,
+   "qualifier": "",
+   "leadInvestors": [
+    "Matrix Partners China"
+   ],
+   "otherInvestors": [
+    "Sequoia Capital China",
+    "GGV Capital",
+    "Index Capital"
+   ]
+  },
+  {
+   "entity": "e0110",
+   "role": "融资公告",
+   "party": "pfb08d382df14",
+   "source": "s53043835e645",
+   "checked": "2027-01-01",
+   "round": "天使轮",
+   "date": "2022-06-29",
+   "currency": "CNY",
+   "amount": 100000000,
+   "qualifier": "近",
+   "leadInvestors": [
+    "红杉中国"
+   ],
+   "otherInvestors": [
+    "考拉基金",
+    "戈壁创投",
+    "云智慧"
+   ]
+  },
+  {
+   "entity": "e0007",
+   "role": "融资公告",
+   "party": "p6cd6052c35e0",
+   "source": "s21eeb61f1cb6",
+   "checked": "2027-01-01",
+   "round": "Pre-A 轮",
+   "date": "",
+   "completedMonth": "2022-01",
+   "currency": "USD",
+   "amount": 10000000,
+   "qualifier": "近",
+   "leadInvestors": [
+    "嘉御资本"
+   ],
+   "otherInvestors": [
+    "红杉中国种子基金",
+    "初心资本",
+    "指数创投"
+   ]
+  },
+  {
+   "entity": "e0007",
+   "role": "融资公告",
+   "party": "p6cd6052c35e0",
+   "source": "s21eeb61f1cb6",
+   "checked": "2027-01-01",
+   "round": "天使轮",
+   "date": "",
+   "completedMonth": "2021-05",
+   "currency": "USD",
+   "amount": null,
+   "qualifier": "数百万",
+   "leadInvestors": [],
+   "otherInvestors": [
+    "红杉中国种子基金",
+    "初心资本"
+   ]
+  },
+  {
+   "entity": "e0028",
+   "role": "应用案例",
+   "party": "p7554e19bb041",
+   "source": "s8b05998b9e04",
+   "checked": "2027-01-01",
+   "note": "在线游戏使用 TiDB Cloud 托管数据库"
+  },
+  {
+   "entity": "e0028",
+   "role": "应用案例",
+   "party": "pd5cc13eb9cfc",
+   "source": "sd8563f603e83",
+   "checked": "2027-01-01",
+   "note": "游戏计费团队分享选用 TiDB 的经验"
+  },
+  {
+   "entity": "e0152",
+   "role": "应用案例",
+   "party": "pd94fa300d4ef",
+   "source": "sebe0cb6f1e58",
+   "checked": "2027-01-01",
+   "note": "新一代车联网平台使用 EMQX 连接车辆"
+  },
+  {
+   "entity": "e0017",
+   "role": "应用案例",
+   "party": "p2b3d7e6cf201",
+   "source": "sa3fdc5b87abf",
+   "checked": "2027-01-01",
+   "note": "使用 Milvus 构建个性化推荐系统"
+  },
+  {
+   "entity": "e0110",
+   "role": "应用案例",
+   "party": "p5ae03952736c",
+   "source": "sa93395c5fc36",
+   "checked": "2027-01-01",
+   "note": "国网信通分享 IoTDB 在新能源协同调控中的应用"
+  },
+  {
+   "entity": "e0055",
+   "role": "应用案例",
+   "party": "p04a109180efc",
+   "source": "sda5f9be657fc",
+   "checked": "2027-01-01",
+   "note": "ArtNova 报表平台采用 StarRocks"
   }
  ],
  "observations": [
@@ -22827,6 +23245,42 @@
    "date": "2026-07",
    "event": "用 GLM-5.2 分析入侵记录",
    "source": "s8088c1dfd69d"
+  },
+  {
+   "entity": "e0030",
+   "date": "2017-11-22",
+   "event": "飞致云宣布并购 JumpServer",
+   "source": "s4695b95f0b07"
+  },
+  {
+   "entity": "e0112",
+   "date": "2016-08-02",
+   "event": "Kyligence · 种子轮融资公告",
+   "source": "s3f26fe4894bf"
+  },
+  {
+   "entity": "e0112",
+   "date": "2019-03-28",
+   "event": "Kyligence · C 轮融资公告",
+   "source": "s7a7c46ebeda5"
+  },
+  {
+   "entity": "e0112",
+   "date": "2021-04-20",
+   "event": "Kyligence · D 轮融资公告",
+   "source": "s029763719f99"
+  },
+  {
+   "entity": "e0029",
+   "date": "2021-05-24",
+   "event": "涛思数据 TAOS Data · B 轮融资公告",
+   "source": "s55ccc908f2c0"
+  },
+  {
+   "entity": "e0110",
+   "date": "2022-06-29",
+   "event": "天谋科技 Timecho · 天使轮融资公告",
+   "source": "s53043835e645"
   }
  ],
  "reports": {
@@ -23593,7 +24047,29 @@
   "s1046ce693cf2": "https://oss-compass.org/",
   "sa8a3bf759a7b": "https://cursor.com/blog/composer-2-5",
   "s8088c1dfd69d": "https://huggingface.co/blog/agent-intrusion-technical-timeline",
-  "sf4eb0208bc1d": "https://www.perplexity.ai/changelog/computer-in-email-gpt-5-6-terra-luna-and-grok-4-6"
+  "sf4eb0208bc1d": "https://www.perplexity.ai/changelog/computer-in-email-gpt-5-6-terra-luna-and-grok-4-6",
+  "s3f26fe4894bf": "https://kyligence.io/blog/announcing-kyligence-a-company-for-apache-kylin-and-speed-up-big-data-analytics-2/",
+  "s029763719f99": "https://kyligence.io/news/kyligence-raises-70-million-in-series-d-funding-round/",
+  "s21eeb61f1cb6": "https://sphere-ex.com/news/26/",
+  "s53043835e645": "https://www.timecho.com/archives/tian-mou-ke-ji-timecho-wan-cheng-jin-yi-yuan-ren-min-bi-tian-shi-lun-rong-zi",
+  "s4695b95f0b07": "https://blog.fit2cloud.com/?p=568",
+  "s373e840f6210": "https://www.fit2cloud.com/purchase/index.html",
+  "s55ccc908f2c0": "https://tdengine.com/taos-data-completes-47-million-series-b-financing-led-by-matrixpartners-china-followed-by-sequoia-capital-china-ggv-capital-and-index-capital/",
+  "sd19d571be38d": "https://www.whaleops.com/scheduling.html",
+  "s81f6e5528a4e": "https://news.apache.org/foundation/entry/the-apache-software-foundation-announces60",
+  "s1a9eb3fb678c": "https://www.whaleops.com/marketing.html",
+  "s961bca07ff91": "https://matrixorigin.cn/matrixone",
+  "s4c3fcee03b6b": "https://www.halo.run/archives/halo-pricing-2027",
+  "s66986dff8eb6": "https://docs.timecho.com/about/",
+  "s78cf36381252": "https://kylin.apache.org/docs/overview/",
+  "sa93395c5fc36": "https://timecho.com/archives/2022-iotdb-summit-guo-wang-xin-tong-xie-ke-apache-iotdb-zai-guo-jia-dian-wang-de-ying-yong-an-li",
+  "s8b05998b9e04": "https://www.pingcap.com/case-study/why-capcom-chose-tidb-cloud-as-its-scalable-managed-database-for-online-game/",
+  "sd8563f603e83": "https://www.pingcap.com/case-study/why-we-chose-tidb-over-other-mysql-based-and-newsql-storage-solutions/",
+  "sebe0cb6f1e58": "https://www.emqx.com/en/customers/saic-volkswagen",
+  "sa3fdc5b87abf": "https://zilliz.com/customers/vipshop",
+  "sda5f9be657fc": "https://www.starrocks.io/starrocks-case-studies-and-user-testimonials/",
+  "s813067ae3104": "https://news.apache.org/foundation/entry/the-apache-software-foundation-announces68",
+  "s7a7c46ebeda5": "https://kyligence.io/news/kyligence-raises-25-million-led-by-coatue/"
  },
  "taxonomy": [
   "基础软件",

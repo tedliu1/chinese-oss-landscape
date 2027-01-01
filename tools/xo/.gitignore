@@ -5,3 +5,5 @@
 /public/
 /.netlify/
 .env*
+
+__pycache__/
