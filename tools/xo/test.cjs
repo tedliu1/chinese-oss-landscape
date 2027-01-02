@@ -10,6 +10,18 @@ const output=[]
 appendAnswer({append:(...parts)=>output.push(...parts)},'[公告](https://tapdata.net/financing-news.html) https://news.sequoiadb.com/cn/detail-id-133。 [假链接](https://example.org/) <b>文字</b>')
 assert.deepEqual(output.filter(x=>x.href).map(x=>x.href),['https://tapdata.net/financing-news.html','https://news.sequoiadb.com/cn/detail-id-133'])
 assert(output.at(-1).includes('<b>文字</b>'))
+output.length=0
+const announcement='https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation'
+const renderCitation=text=>{output.length=0;appendAnswer({append:(...parts)=>output.push(...parts)},text);return output.filter(x=>x.href)}
+const [press,second]=renderCitation('**AAIF**：[Linux Foundation 原始公告（2025-12-09）]('+announcement+')，另见 [文档](https://docs.cncf.io/a_(b)?x=1&y=2#toc)。')
+assert.equal(press.href,announcement)
+assert.equal(press.textContent,'Linux Foundation 原始公告（2025-12-09）')
+assert.equal(press.rel,'noopener noreferrer')
+assert.equal(second.href,'https://docs.cncf.io/a_(b)?x=1&y=2#toc')
+assert(output.some(x=>x.textContent===' (www.linuxfoundation.org)'))
+assert(output.some(x=>x.textContent==='AAIF'))
+assert.deepEqual(renderCitation('**[公告]('+announcement+')** 见 https://cncf.io/page。').map(x=>x.href),[announcement,'https://cncf.io/page'])
+for(const u of ['javascript:alert(1)','data:text/html,abc','http://apache.org','https://user@apache.org','https://127.0.0.1','https://localhost','https://local.lan','https://foo.test','https://apache.org:9000/path'])assert.equal(renderCitation('[链接]('+u+')').length,0,u)
 for(let i=0;i<7;i++){
  runQuery(samples[i][1])
  assert($('answer').innerHTML)

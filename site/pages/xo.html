@@ -715,35 +715,54 @@ function cancelAnswer(){
  pendingAnswer=null
  $('inference').replaceChildren()
 }
-// Render only HTTPS destinations already present in the reviewed data.
-let reviewedLinks
+// Live citations are untrusted. Keep the destination visible and never parse model HTML.
+function citationURL(raw){
+ if(raw.length>2048||!/^https:\/\/[a-z0-9.-]+(?::443)?(?:[/?#]|$)/i.test(raw)||/[\\\s\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(raw))return
+ try{
+  const url=new URL(raw),host=url.hostname
+  if(!/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(host))return
+  if(/(^|\.)(?:localhost|local|internal|home|lan|test|invalid|example|example\.(?:org|com|net))$/.test(host))return
+  return url
+ }catch{return}
+}
 function appendAnswer(host,text){
- if(!reviewedLinks){
-  reviewedLinks=new Set()
-  JSON.stringify(db,(_,v)=>{
-   if(typeof v==='string'&&v.startsWith('https://')){
-    try{const u=new URL(v);if(!u.username&&!u.password)reviewedLinks.add(u.href)}catch{}
-   }
-   return v
-  })
+ const links=/\[([^\]\n]{1,250})\]\s*[(（]\s*<?(https:\/\/(?:[^\s<>"()]|\([^\s<>"()]*\))+?)>?\s*[)）]|https:\/\/[^\s<>"，。；、（）！？\]]+/gi
+ const plain=s=>{
+  let from=0
+  for(const b of s.matchAll(/\*\*([^*\n]+)\*\*/g)){
+   const strong=document.createElement('strong')
+   strong.textContent=b[1]
+   host.append(s.slice(from,b.index),strong)
+   from=b.index+b[0].length
+  }
+  host.append(s.slice(from))
  }
- const links=/\[([^\]\n]{1,250})\]\((https:\/\/[^\s<>"]+?)\)(?=\s|$|[，。；、）.,;])|https:\/\/[^\s<>"，。；、（）\]]+/g
  let pos=0
  for(const m of text.matchAll(links)){
-  const raw=m[2]||m[0].replace(/[.,;)]*$/,'')
-  let url
-  try{url=new URL(raw)}catch{continue}
-  if(!reviewedLinks.has(url.href))continue
+  let raw=m[2]||m[0].replace(/[.,;:!?*]+$/,'')
+  if(!m[2]){
+   const extra=raw.split(')').length-raw.split('(').length
+   if(extra>0)raw=raw.replace(/\)+$/,s=>s.slice(extra))
+  }
+  const url=citationURL(raw)
+  if(!url)continue
+  const bold=text.slice(m.index-2,m.index)==='**'&&text.startsWith('**',m.index+(m[2]?m[0].length:raw.length))
+  plain(text.slice(pos,m.index-(bold?2:0)))
   const a=document.createElement('a')
   a.href=url.href
-  a.textContent=m[1]||raw
+  a.textContent=m[1]?.replace(/\*\*|[\u202a-\u202e\u2066-\u2069]/g,'').trim()||raw
   a.target='_blank'
   a.rel='noopener noreferrer'
   a.title=url.hostname
-  host.append(text.slice(pos,m.index),a)
-  pos=m.index+(m[2]?m[0].length:raw.length)
+  host.append(a)
+  if(m[1]){
+   const domain=document.createElement('small')
+   domain.textContent=' ('+url.hostname+')'
+   host.append(domain)
+  }
+  pos=m.index+(m[2]?m[0].length:raw.length)+(bold?2:0)
  }
- host.append(text.slice(pos))
+ plain(text.slice(pos))
 }
 async function answerOnline(question){
  if(!question||location.protocol!=='https:'&&location.hostname!=='localhost')return
