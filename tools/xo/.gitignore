@@ -7,3 +7,11 @@
 .env*
 
 __pycache__/
+
+/.xo-pilot/
+/pilot-fast.json
+/pilot-standard.json
+/pilot-flow.yml
+
+/pilot/public/
+/pilot/.xo-pilot/
